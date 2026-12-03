@@ -6,15 +6,15 @@
 <meta name="description" content="Resize job application photos and signatures, convert file sizes, and create a printable resume.">
 <title>Application Tools | Jobs Info With AKS</title>
 <link rel="stylesheet" href="style.css?v=6">
-<link rel="stylesheet" href="tools.css?v=2">
-<script src="application-tools.js" defer></script>
-<script src="clock.js" defer></script>
+<link rel="stylesheet" href="tools.css?v=3">
+<script src="application-tools.js?v=2" defer></script>
+<script src="clock.js" defer></script><script src="document-tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap nav">
 <a class="brand" href="./"><span class="logo">AKS</span><span>Jobs Info With <em>AKS</em><small>APPLICATION TOOLS</small></span></a>
-<nav aria-label="Main navigation"><a href="./">Home</a><a href="#photo">Photo editor</a><a href="#resume">Resume builder</a><a href="#convert">Size converter</a></nav>
+<nav aria-label="Main navigation"><a href="./">Home</a><a href="#photo">Photo editor</a><a href="#resume">Resume builder</a><a href="#convert">Size converter</a><a href="#pdf">PDF editor</a><a href="#ocr">Image to text</a></nav>
 <time class="site-clock" data-ist></time>
 </div></header>
 <main id="main" class="wrap tools-main">
@@ -45,6 +45,15 @@
 </div>
 <details class="tool-advanced"><summary>Image quality</summary><label>Quality (%)<input id="photo-quality" type="number" min="10" max="100" value="92" required></label><p class="muted">JPG and WebP can lower quality to meet your limit. PNG uses lossless compression.</p></details>
 </fieldset>
+<details class="tool-advanced" id="background"><summary>Remove or replace background</summary>
+<div class="tool-fields">
+<label>Background<select id="photo-background"><option value="keep">Keep original</option><option value="transparent">Remove solid background</option><option value="replace">Replace solid background</option><option value="fill">Add color behind transparency</option></select></label>
+<label>Color to remove<input id="photo-key" type="color" value="#ffffff"></label>
+<label>New background color<input id="photo-fill" type="color" value="#ffffff"></label>
+<label>Color tolerance<input id="photo-tolerance" type="range" min="0" max="100" value="28"></label>
+</div>
+<p class="muted">For solid backgrounds, pick the edge color and adjust tolerance. Choose PNG or WebP to keep transparency.</p>
+</details>
 <div class="tool-actions"><button class="primary" type="submit">Generate preview</button><button class="outline" type="reset">Reset</button></div>
 </form>
 <div class="tool-panel preview-panel">
@@ -109,6 +118,33 @@
 <h3>Live preview</h3>
 <p id="resume-empty" class="muted">Your resume will appear as you type.</p>
 <div id="resume-print" class="resume-preview" hidden></div>
+</div>
+</div>
+</section>
+<section id="pdf" class="tool-section" aria-labelledby="pdf-title">
+<h2 id="pdf-title">PDF page editor</h2>
+<p>Choose PDFs to merge, move files up or down, and choose which pages to keep. Use the order you want, such as <strong>3, 1–2</strong>.</p>
+<form id="pdf-form" class="tool-panel">
+<label>Choose one or more PDFs<input id="pdf-files" type="file" accept="application/pdf,.pdf" multiple required></label>
+<div id="pdf-list"></div>
+<div class="tool-actions"><button class="primary" id="pdf-save" type="submit">Download edited PDF</button><button class="outline" id="pdf-open" type="button" disabled>Open to print</button></div>
+<p id="pdf-status" role="status"></p>
+</form>
+</section>
+<section id="ocr" class="tool-section" aria-labelledby="ocr-title">
+<h2 id="ocr-title">Image to text</h2>
+<p>Extract printed English or Hindi text from a photo or screenshot. Review and correct the result before using it.</p>
+<div class="tool-layout">
+<form id="ocr-form" class="tool-panel">
+<label>Choose an image<input id="ocr-file" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+<label>Language<select id="ocr-language"><option value="eng">English</option><option value="hin">Hindi</option><option value="eng+hin">English + Hindi</option></select></label>
+<div class="tool-actions"><button class="primary" id="ocr-run" type="submit">Extract text</button></div>
+<p id="ocr-status" role="status"></p>
+</form>
+<div class="tool-panel">
+<label>Editable text<textarea id="ocr-text" rows="8"></textarea></label>
+<div class="tool-actions"><button class="primary" id="ocr-download" type="button" disabled>Download text</button><button class="outline" id="ocr-copy" type="button" disabled>Copy text</button></div>
+<p id="ocr-export-status" role="status"></p>
 </div>
 </div>
 </section>

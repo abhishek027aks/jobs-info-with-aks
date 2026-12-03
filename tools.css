@@ -33,3 +33,9 @@
 .tool-advanced{margin-top:10px;padding:8px 10px;background:#f4f7fc;border-radius:8px}
 .tool-advanced summary{cursor:pointer;color:#183567;font-weight:700}
 .tool-advanced[open] summary{margin-bottom:9px}
+#pdf-list{display:grid;gap:8px;margin-top:10px}
+.pdf-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,1fr) auto;align-items:end;gap:8px;border-top:1px solid var(--line);padding-top:8px}
+.pdf-row strong{overflow-wrap:anywhere}
+.pdf-row .tool-actions{margin:0}
+#ocr-form label+label{margin-top:10px}
+@media(max-width:550px){.pdf-row{grid-template-columns:1fr}}

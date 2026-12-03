@@ -52,3 +52,5 @@
 .home-main :is(#jobs,#resources,#ccl-apprenticeship){scroll-margin-top:12px}
 @media(max-width:760px){.update-boards,.home-shortcuts{grid-template-columns:1fr}.home-intro{padding:17px;min-height:0}.featured-notice{align-items:flex-start;flex-direction:column}}
 @media(max-width:480px){.home-intro img{width:60px;border-width:2px}.home-intro h1{font-size:1.8rem}.home-header-row{align-items:start;flex-wrap:wrap}.home-nav{gap:0 13px;font-size:.93rem}.home-nav a,.home-nav .plain{padding-block:7px}}
+.shortcut-pdf{border-left-color:#a25151}
+.shortcut-ocr{border-left-color:#37639f}

@@ -87,8 +87,6 @@ function drawPhoto(image, width, height, fit, angle) {
   const rotatedHeight = swapped ? image.naturalWidth : image.naturalHeight;
   const ratios = [width / rotatedWidth, height / rotatedHeight];
   const scale = fit === "crop" ? Math.max(...ratios) : Math.min(...ratios);
-  context.fillStyle = "#fff";
-  context.fillRect(0, 0, width, height);
   context.imageSmoothingQuality = "high";
   context.translate(width / 2, height / 2);
   context.rotate(angle * Math.PI / 180);
@@ -96,6 +94,64 @@ function drawPhoto(image, width, height, fit, angle) {
   const drawHeight = image.naturalHeight * scale;
   context.drawImage(image, -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight);
   return canvas;
+}
+
+function removeEdgeColor(canvas, color, tolerance) {
+  const { width, height } = canvas;
+  const context = canvas.getContext("2d");
+  const pixels = context.getImageData(0, 0, width, height);
+  const { data } = pixels;
+  const [red, green, blue] = color.slice(1).match(/../g).map(channel => parseInt(channel, 16));
+  const maxDistance = 3 * Math.pow(tolerance * 2.55, 2);
+  const seen = new Uint8Array(width * height);
+  const queue = new Int32Array(seen.length);
+  let end = 0;
+
+  function visit(index) {
+    if (seen[index]) return;
+    seen[index] = 1;
+    const offset = index * 4;
+    const distance = (data[offset] - red) ** 2
+      + (data[offset + 1] - green) ** 2
+      + (data[offset + 2] - blue) ** 2;
+    if (data[offset + 3] && distance > maxDistance) return;
+    data[offset + 3] = 0;
+    queue[end++] = index;
+  }
+
+  for (let x = 0; x < width; x++) {
+    visit(x);
+    visit((height - 1) * width + x);
+  }
+  for (let y = 0; y < height; y++) {
+    visit(y * width);
+    visit(y * width + width - 1);
+  }
+  for (let next = 0; next < end; next++) {
+    const index = queue[next];
+    const column = index % width;
+    if (column > 0) visit(index - 1);
+    if (column < width - 1) visit(index + 1);
+    if (index >= width) visit(index - width);
+    if (index < width * (height - 1)) visit(index + width);
+  }
+
+  context.putImageData(pixels, 0, 0);
+}
+
+function applyBackground(canvas, mode, format) {
+  if (mode === "transparent" || mode === "replace") {
+    removeEdgeColor(canvas, byId("photo-key").value, byId("photo-tolerance").valueAsNumber);
+  }
+  if (mode === "replace" || mode === "fill" || format === "image/jpeg") {
+    const context = canvas.getContext("2d");
+    context.save();
+    context.resetTransform();
+    context.globalCompositeOperation = "destination-over";
+    context.fillStyle = mode === "replace" || mode === "fill" ? byId("photo-fill").value : "#fff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.restore();
+  }
 }
 
 async function encodePhoto(canvas, format, quality, maxBytes, isCurrent) {
@@ -145,6 +201,11 @@ photoForm.addEventListener("submit", async event => {
   photoStatus.textContent = "Generating preview…";
   try {
     const canvas = drawPhoto(sourceImage, width, height, byId("photo-fit").value, Number(byId("photo-rotate").value));
+    const background = byId("photo-background").value;
+    if (background === "transparent" && format === "image/jpeg") {
+      throw new Error("Choose PNG or WebP for a transparent background.");
+    }
+    applyBackground(canvas, background, format);
     const blob = await encodePhoto(canvas, format, photoQuality.valueAsNumber / 100, maxBytes, isCurrent);
     if (!isCurrent()) return;
     outputUrl = URL.createObjectURL(blob);
