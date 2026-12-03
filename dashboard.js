@@ -1,0 +1,103 @@
+"use strict";
+
+(() => {
+  const byId = id => document.getElementById(id);
+  const categoryNav = document.querySelector(".category-grid");
+  categoryNav.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link) return;
+    savedOnly = false;
+    resetFilters();
+    query.value = link.dataset.keyword ?? "";
+    if (link.dataset.sector) sector.value = link.dataset.sector;
+    showSources();
+  });
+
+  const search = byId("site-search");
+  const siteQuery = byId("site-query");
+  const searchResults = byId("site-results");
+  const pageLinks = [...document.querySelectorAll(
+    "#latest-jobs li a, #important-notices li a, #admit-cards li a, #exam-results li a, .desk-tools a, #resources article a"
+  )].map(link => ({
+    title: (link.querySelector("strong") ?? link).textContent.trim(),
+    text: link.textContent + " " + (link.closest("section")?.querySelector("h2")?.textContent ?? ""),
+    url: link.href
+  }));
+  const searchable = [...pageLinks, ...sources.map(([id, title, category, qualifications, description, url]) => ({
+    title, text: [id, title, category, ...qualifications, description].join(" "),
+    url: applicationRoutes[id][0] ?? url
+  }))];
+  search.addEventListener("submit", event => {
+    event.preventDefault();
+    const value = siteQuery.value.trim();
+    if (!value) return;
+    const terms = value.toLowerCase().split(/\s+/);
+    const matches = searchable.filter(item => terms.every(term => item.text.toLowerCase().includes(term)));
+    byId("site-search-list").replaceChildren(...matches.map(item => {
+      const row = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = item.url;
+      link.textContent = item.title;
+      row.append(link);
+      return row;
+    }));
+    byId("site-search-status").textContent = matches.length
+      ? `${matches.length} result${matches.length === 1 ? "" : "s"} for “${value}”`
+      : `No results for “${value}”. Try CCL, SSC, admit card or photo.`;
+    searchResults.hidden = false;
+    byId("site-results-title").focus();
+  });
+
+  byId("close-search").addEventListener("click", () => {
+    searchResults.hidden = true;
+    siteQuery.focus();
+  });
+  byId("site-search-list").addEventListener("click", event => {
+    if (event.target.closest('a[href*="#"]')) searchResults.hidden = true;
+  });
+
+  const profileDialog = byId("profile-dialog");
+  const profileName = byId("profile-name");
+  const profileButton = byId("open-profile");
+  const profileStatus = byId("profile-status");
+  const profileKey = "aks-profile-name";
+  let currentName = "";
+  try {
+    currentName = localStorage.getItem(profileKey) ?? "";
+  } catch {
+    // The profile can still be used in the current tab.
+  }
+
+  function updateProfileLabel() {
+    profileButton.textContent = currentName ? "Profile ✓" : "My profile";
+  }
+
+  function storeProfile(name) {
+    currentName = name;
+    try {
+      if (name) localStorage.setItem(profileKey, name);
+      else localStorage.removeItem(profileKey);
+      profileStatus.textContent = name ? "Profile saved in this browser." : "Display name cleared.";
+    } catch {
+      profileStatus.textContent = "Browser storage is unavailable. Changes apply to this tab.";
+    }
+    updateProfileLabel();
+  }
+
+  profileButton.addEventListener("click", () => {
+    profileName.value = currentName;
+    profileStatus.textContent = "";
+    profileDialog.showModal();
+    profileName.focus();
+  });
+  byId("profile-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const name = profileName.value.trim();
+    if (name) storeProfile(name);
+  });
+  byId("clear-profile").addEventListener("click", () => {
+    profileName.value = "";
+    storeProfile("");
+  });
+  updateProfileLabel();
+})();

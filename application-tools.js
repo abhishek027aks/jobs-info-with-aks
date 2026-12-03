@@ -330,3 +330,10 @@ downloadResume.addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 updateResume();
+
+
+function openBackgroundFromLink() {
+  if (location.hash === "#background") byId("background").open = true;
+}
+window.addEventListener("hashchange", openBackgroundFromLink);
+openBackgroundFromLink();
