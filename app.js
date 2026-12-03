@@ -2,13 +2,13 @@
 
 const sources = [
   ["ssc", "Staff Selection Commission", "Government", ["10th / 12th", "Graduate"], "Central government exams including CGL, CHSL, MTS and GD. Check notices for post-specific criteria.", "https://ssc.gov.in/"],
-  ["railway", "Railway Recruitment Boards", "Government", ["10th / 12th", "ITI / Diploma", "Graduate"], "Browse regional RRB links for technician, assistant loco pilot and other railway recruitment notices.", "https://indianrailways.gov.in/"],
+  ["railway", "Railway Recruitment Board, Chandigarh", "Government", ["10th / 12th", "ITI / Diploma", "Graduate"], "Read official RRB Chandigarh recruitment notices for technician, assistant loco pilot and other railway posts.", "https://www.rrbcdg.gov.in/index.php"],
   ["upsc", "Union Public Service Commission", "Government", ["Graduate"], "Find national exam notifications, previous papers, timetables and results.", "https://upsc.gov.in/"],
-  ["banking", "Institute of Banking Personnel Selection", "Government", ["Graduate"], "Find participating bank recruitment notices for PO, Specialist Officer and Customer Service Associate roles.", "https://www.ibps.in/"],
+  ["banking", "Institute of Banking Personnel Selection", "Banking", ["Graduate"], "Find participating bank recruitment notices for PO, Specialist Officer and Customer Service Associate roles.", "https://www.ibps.in/"],
   ["uppsc", "Uttar Pradesh Public Service Commission", "Government", ["Graduate"], "Find Uttar Pradesh state recruitment, including teaching and specialist posts when advertised.", "https://uppsc.up.nic.in/"],
-  ["ncs", "National Career Service", "Private", ["10th / 12th", "ITI / Diploma", "Graduate"], "Explore listings, job fairs and work from home opportunities through India's public employment portal.", "https://www.ncs.gov.in/"],
+  ["ncs", "National Career Service", "Public & private", ["10th / 12th", "ITI / Diploma", "Graduate"], "Explore listings, job fairs and work from home opportunities through India's public employment portal.", "https://ncs.gov.in/"],
   ["tcs", "TCS Careers", "Private", ["Graduate"], "Find entry-level and experienced roles in technology and business services.", "https://www.tcs.com/careers/india"],
-  ["apprentice", "Apprenticeship India", "Apprenticeship", ["10th / 12th", "ITI / Diploma", "Graduate"], "Browse trade apprenticeships and check eligibility, stipend and duration for each opportunity.", "https://www.apprenticeshipindia.gov.in/"],
+  ["apprentice", "Apprenticeship India", "Apprenticeship", ["10th / 12th", "ITI / Diploma", "Graduate"], "Browse trade apprenticeships and check eligibility, stipend and duration for each opportunity.", "https://apprenticeshipindia.gov.in/"],
   ["nats", "National Apprenticeship Training Scheme", "Apprenticeship", ["ITI / Diploma", "Graduate"], "Explore training opportunities for eligible diploma holders and graduates.", "https://nats.education.gov.in/"]
 ];
 
@@ -38,7 +38,7 @@ function showSources() {
   const matches = sources.filter(([id, title, category, qualifications, description]) => {
     const searchable = [id, title, category, ...qualifications, description].join(" ").toLowerCase();
     return (!savedOnly || saved.has(id))
-      && (sector.selectedIndex === 0 || sector.value === category)
+      && (sector.selectedIndex === 0 || sector.value === category || (id === "ncs" && ["Government", "Private"].includes(sector.value)))
       && (study.selectedIndex === 0 || qualifications.includes(study.value))
       && words.every(word => searchable.includes(word));
   });
@@ -80,7 +80,7 @@ function buildCard([id, title, category, qualifications, description, url]) {
   link.href = url;
   link.setAttribute("aria-label", `Open ${title} recruitment portal`);
   article.append(meta, element("h3", title), element("p", description),
-    element("p", `Typical levels · ${qualifications.join(" · ")}`), link);
+    element("p", `Search tags · ${qualifications.join(" · ")}`), link);
   return article;
 }
 
