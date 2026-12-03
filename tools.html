@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Resize job application photos and signatures, convert file sizes, and create a printable resume.">
 <title>Application Tools | Jobs Info With AKS</title>
-<link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="tools.css?v=2">
 <script src="application-tools.js" defer></script>
 <script src="clock.js" defer></script>
 </head>
@@ -22,7 +22,7 @@
 <p class="muted">Prepare your photo, signature and resume. Your files and form entries are processed in this browser.</p>
 <section id="photo" class="tool-section" aria-labelledby="photo-title">
 <h2 id="photo-title">Photo & signature editor</h2>
-<p>Copy the dimensions and file-size limit from your application notice. Use Crop for a filled frame or Fit to keep the entire image.</p>
+<p>Choose an image, enter the size from your recruitment notice, then preview and download.</p>
 <div class="tool-layout">
 <form id="photo-form" class="tool-panel">
 <label>1. Choose a photo or signature<input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp" required></label>
@@ -31,18 +31,19 @@
 <div class="tool-fields">
 <label>Width (px)<input id="photo-width" type="number" min="1" max="4096" required></label>
 <label>Height (px)<input id="photo-height" type="number" min="1" max="4096" required></label>
+</div><details class="tool-advanced"><summary>Crop and rotation</summary><div class="tool-fields">
 <label>Framing<select id="photo-fit"><option value="crop">Crop to fill</option><option value="fit">Fit entire image</option></select></label>
 <label>Rotation<select id="photo-rotate"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
-</div>
+</div></details>
 </fieldset>
 <fieldset><legend>3. Set the format and file-size limit</legend>
 <div class="tool-fields">
 <label>Format<select id="photo-format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
-<label>Quality (%)<input id="photo-quality" type="number" min="10" max="100" value="92" required></label>
+
 <label>Maximum file size (optional)<input id="photo-limit" type="number" min="0.01" max="1000000000" step="any" placeholder="e.g. 50"></label>
 <label>File-size unit<select id="photo-unit"><option>KB</option><option>MB</option><option>Bytes</option></select></label>
 </div>
-<p class="muted">JPG and WebP can lower quality to try to meet the limit. PNG uses lossless compression.</p>
+<details class="tool-advanced"><summary>Image quality</summary><label>Quality (%)<input id="photo-quality" type="number" min="10" max="100" value="92" required></label><p class="muted">JPG and WebP can lower quality to meet your limit. PNG uses lossless compression.</p></details>
 </fieldset>
 <div class="tool-actions"><button class="primary" type="submit">Generate preview</button><button class="outline" type="reset">Reset</button></div>
 </form>
@@ -92,12 +93,12 @@
 <label>City<input name="city" autocomplete="address-level2" maxlength="100"></label>
 <label>Portfolio or LinkedIn<input name="portfolio" maxlength="200"></label>
 </div></fieldset>
-<fieldset><legend>2. Profile and experience</legend>
+<details class="tool-advanced"><summary>2. Add profile, experience or projects</summary><fieldset aria-label="Profile and experience">
 <label>Professional summary<textarea name="summary" rows="3" maxlength="2500"></textarea></label>
 <label>Experience or internships<textarea name="experience" rows="4" maxlength="5000" placeholder="Role, employer, dates and achievements"></textarea></label>
 <label>Projects<textarea name="projects" rows="3" maxlength="4000"></textarea></label>
 </fieldset>
-<fieldset><legend>3. Education and skills</legend>
+</details><fieldset><legend>3. Education and skills</legend>
 <label>Education<textarea name="education" rows="3" maxlength="4000" placeholder="Qualification, institution and year"></textarea></label>
 <label>Skills<textarea name="skills" rows="2" maxlength="2000"></textarea></label>
 <label>Certifications or achievements<textarea name="certificates" rows="3" maxlength="3000"></textarea></label>

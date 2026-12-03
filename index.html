@@ -5,26 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Find Indian recruitment portals, save useful sources and explore career guidance with Jobs Info With AKS.">
 <title>Jobs Info With AKS | India Job Search</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script src="app.js?v=3" defer></script>
 <script src="clock.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap nav">
+<header class="home-header"><div class="wrap home-header-row">
 <a class="brand" href="./"><span class="logo">AKS</span><span>Jobs Info With <em>AKS</em><small>INDIA JOB SEARCH & CAREER GUIDE</small></span></a>
-<nav aria-label="Main navigation"><a href="#jobs">Find jobs</a><a href="#ccl-apprenticeship">CCL apprenticeship</a><a href="#resources">Exam resources</a><a href="tools.html">Application tools</a><button class="plain" id="saved" aria-pressed="false">Saved sources</button></nav>
 <time class="site-clock" data-ist></time>
-</div></header>
-<main id="main">
-<section class="hero"><div class="wrap hero-inner">
-<div><p class="eyebrow"><span></span> INDIA CAREERS & RECRUITMENT</p>
-<h1>Find your<br>next <em>opportunity.</em></h1>
-<p class="intro">Explore government jobs, private roles and apprenticeships. Find the right recruitment portal and check eligibility, exam notices and application dates at the source.</p>
-<div class="hero-actions"><a class="primary" href="#jobs">Explore jobs</a><button class="glass chat-open">Ask the career guide</button><a class="glass" href="tools.html">Photo & resume tools</a></div></div>
-<figure><img src="portrait.png" alt="Portrait of AKS" width="632" height="618"><figcaption><strong>AKS</strong> <span>Career & recruitment portal</span></figcaption></figure>
-</div></section>
-<div class="wrap content">
+</div>
+<nav class="wrap home-nav" aria-label="Main navigation">
+<a href="#latest-jobs">Latest Jobs</a><a href="#admit-cards">Admit Cards</a><a href="#exam-results">Results</a><a href="#jobs">Find Jobs</a><a href="tools.html">Tools</a><button class="plain" id="saved" aria-pressed="false">Saved</button>
+</nav></header>
+<main id="main" class="wrap home-main">
+<section class="home-intro" aria-labelledby="home-title">
+<div><h1 id="home-title">Jobs, exams & application tools</h1><p>Find recruitment updates, official exam links and tools to prepare your application.</p></div>
+<img src="portrait.png" alt="Portrait of AKS" width="632" height="618">
+</section>
+<nav class="home-shortcuts" aria-label="Application shortcuts">
+<a class="shortcut shortcut-job" href="#ccl-apprenticeship"><strong>CCL Apprenticeship</strong><span>1,181 seats · apply by 22 Dec 2026</span></a>
+<a class="shortcut shortcut-photo" href="tools.html#photo"><strong>Photo & Signature</strong><span>Resize, crop and compress</span></a>
+<a class="shortcut shortcut-resume" href="tools.html#resume"><strong>Make a Resume</strong><span>Preview, print or save as PDF</span></a>
+<a class="shortcut shortcut-size" href="tools.html#convert"><strong>Size Converter</strong><span>KB, MB and photo dimensions</span></a>
+</nav>
+<div class="update-boards">
+<section id="latest-jobs" class="update-board" aria-labelledby="latest-title">
+<h2 id="latest-title">Latest Jobs</h2>
+<ul>
+<li><a href="#ccl-apprenticeship"><strong>CCL Apprenticeship 2026–27</strong><small>1,181 training seats · 22 Dec 2026 deadline</small></a></li>
+<li><a href="https://ssc.gov.in/home/apply"><strong>SSC application portal</strong><small>Check open exam forms</small></a></li>
+<li><a href="https://www.rrbcdg.gov.in/employment-notices.php"><strong>Railway recruitment notices</strong><small>RRB Chandigarh</small></a></li>
+</ul>
+<a class="board-footer" href="#jobs">Browse recruitment portals</a>
+</section>
+<section id="admit-cards" class="update-board" aria-labelledby="admit-title">
+<h2 id="admit-title">Admit Cards</h2>
+<ul>
+<li><a href="https://ssc.gov.in/home/admit-card"><strong>SSC admit cards</strong><small>Staff Selection Commission</small></a></li>
+<li><a href="https://upsconline.nic.in/"><strong>UPSC candidate portal</strong><small>Use the exam instructions for your admit card</small></a></li>
+<li><a href="https://www.rrbcdg.gov.in/index.php"><strong>Railway exam notices</strong><small>Check the notice for your CEN number</small></a></li>
+</ul>
+</section>
+<section id="exam-results" class="update-board" aria-labelledby="results-title">
+<h2 id="results-title">Results</h2>
+<ul>
+<li><a href="https://ssc.gov.in/home/result"><strong>SSC results</strong><small>Staff Selection Commission</small></a></li>
+<li><a href="https://www.upsc.gov.in/"><strong>UPSC results</strong><small>See the relevant exam or recruitment section</small></a></li>
+<li><a href="https://www.ibps.in/"><strong>IBPS results</strong><small>Find your Common Recruitment Process</small></a></li>
+</ul>
+</section>
+</div>
+<div class="content">
 <section id="jobs" aria-labelledby="jobs-title">
 <form id="search" class="search">
 <label>Keyword<input id="query" type="search" placeholder="SSC, railway, apprentice…"></label>
