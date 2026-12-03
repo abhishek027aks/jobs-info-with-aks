@@ -2,6 +2,24 @@
 
 (() => {
   const byId = id => document.getElementById(id);
+
+  function revealSection(hash, scroll = false) {
+    if (!hash || hash === "#") return;
+    const target = byId(hash.slice(1));
+    if (!target) return;
+    if (target.id === "ccl-apprenticeship") target.hidden = false;
+    const panel = target.closest("details");
+    if (panel) panel.open = true;
+    if (scroll) target.scrollIntoView();
+  }
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) revealSection(link.hash);
+    if (event.target.closest("#saved")) revealSection("#jobs");
+  }, true);
+  window.addEventListener("hashchange", () => revealSection(location.hash, true));
+  revealSection(location.hash, true);
   const categoryNav = document.querySelector(".category-grid");
   categoryNav.addEventListener("click", event => {
     const link = event.target.closest("a");
@@ -17,7 +35,7 @@
   const siteQuery = byId("site-query");
   const searchResults = byId("site-results");
   const pageLinks = [...document.querySelectorAll(
-    "#latest-jobs li a, #important-notices li a, #admit-cards li a, #exam-results li a, #form-help li a, #answer-keys li a, .desk-tools a, #resources article a"
+    ".form-intro a, #latest-jobs li a, #important-notices li a, #admit-cards li a, #exam-results li a, #form-help li a, #answer-keys li a, .desk-tools a, #resources article a"
   )].map(link => ({
     title: (link.querySelector("strong") ?? link).textContent.trim(),
     text: link.textContent + " " + (link.closest("section")?.querySelector("h2")?.textContent ?? ""),

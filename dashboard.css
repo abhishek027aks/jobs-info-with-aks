@@ -93,3 +93,10 @@
   .guide-card{border-color:#aaa}
   .form-guide :is(h2,h3){break-after:avoid}
 }
+.simple-more{margin-block:12px}
+.simple-more>summary{cursor:pointer;color:#163864;font-weight:750;padding-block:4px}
+.simple-more #important-notices{margin-top:12px}
+.simple-more .search{grid-template-columns:2fr 1fr 1fr auto}
+.simple-nav{gap:2px 12px}
+.form-intro p{font-size:1rem;font-weight:700}
+@media(max-width:670px){.simple-more .search{grid-template-columns:1fr}.form-intro{padding:13px 14px}.form-intro h1{font-size:1.7rem}.form-boards{gap:8px}}
