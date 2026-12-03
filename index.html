@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find Indian recruitment portals, save useful sources and explore career guidance with Jobs Info With AKS.">
+<title>Jobs Info With AKS | India Job Search</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a class="brand" href="./"><span class="logo">AKS</span><span>Jobs Info With <em>AKS</em><small>INDIA JOB SEARCH & CAREER GUIDE</small></span></a>
+<nav aria-label="Main navigation"><a href="#jobs">Find jobs</a><a href="#resources">Exam resources</a><button class="plain" id="saved" aria-pressed="false">Saved sources</button></nav>
+<button class="outline chat-open">Career chat</button>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-inner">
+<div><p class="eyebrow"><span></span> INDIA CAREERS & RECRUITMENT</p>
+<h1>Find your<br>next <em>opportunity.</em></h1>
+<p class="intro">Explore government jobs, private roles and apprenticeships. Find the right recruitment portal and check eligibility, exam notices and application dates at the source.</p>
+<div class="hero-actions"><a class="primary" href="#jobs">Explore jobs</a><button class="glass chat-open">Ask the career guide</button></div></div>
+<figure><img src="portrait.png" alt="Portrait of AKS" width="632" height="618"><figcaption><strong>AKS</strong> <span>Career & recruitment portal</span></figcaption></figure>
+</div></section>
+<div class="wrap content">
+<section id="jobs" aria-labelledby="jobs-title">
+<form id="search" class="search">
+<label>Keyword<input id="query" type="search" placeholder="SSC, railway, apprentice…"></label>
+<label>Sector<select id="sector"><option>All sectors</option><option>Government</option><option>Private</option><option>Apprenticeship</option></select></label>
+<label>Qualification<select id="study"><option>Any qualification</option><option>10th / 12th</option><option>ITI / Diploma</option><option>Graduate</option></select></label>
+<button class="primary">Find sources</button>
+</form>
+<div class="section-head"><div><p class="kicker">RECRUITMENT DIRECTORY</p><h2 id="jobs-title">Where to look for jobs</h2></div><button class="plain reset" type="button">Reset filters</button></div>
+<div id="topics" class="topics" aria-label="Quick searches"></div>
+<p id="count" class="muted" role="status"></p><div id="results" class="cards"></div>
+<p class="note">Each card links to a recruitment portal. Check the latest notice there for exact qualifications, vacancies, fees and deadlines.</p>
+</section>
+<section id="resources" aria-labelledby="resources-title">
+<div class="section-head"><div><p class="kicker">EXAM & CAREER HELP</p><h2 id="resources-title">Prepare for your next step</h2></div></div>
+<div class="cards resource-grid">
+<article><h3>Admit cards & results</h3><p>Look for the notice or results menu on the commission website. Keep your application number handy.</p><a href="https://ssc.gov.in/">Visit SSC</a></article>
+<article><h3>Syllabus & exam calendar</h3><p>Check the latest exam calendar and notification for the syllabus, marking scheme and key dates.</p><a href="https://upsc.gov.in/">Visit UPSC</a></article>
+<article><h3>Application checklist</h3><p>Get help preparing documents, checking a recruitment notice or writing your first resume.</p><button class="plain chat-open">Open career chat</button></article>
+</div>
+</section>
+</div></main>
+<footer><div class="wrap">Jobs Info With AKS <span>Independent career resource for job seekers in India</span></div></footer>
+<dialog id="chat" aria-labelledby="chat-title"><div class="dialog-head"><div><h2 id="chat-title">Career chat</h2><p class="muted">Guided replies in English and Hinglish</p></div><form method="dialog"><button class="outline" aria-label="Close chat">✕</button></form></div>
+<div id="messages" class="messages" role="log" aria-live="polite"><p class="bubble">Hi! Ask me about job sources, eligibility, resumes, admit cards or fake job offers.</p></div>
+<div id="prompts" class="topics"></div>
+<form id="chat-form"><label for="message" class="sr-only">Your message</label><input id="message" required maxlength="300" placeholder="Type a career question"><button class="primary">Send</button></form>
+</dialog>
+</body>
+</html>
