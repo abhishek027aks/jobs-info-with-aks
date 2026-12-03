@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Resize job application photos and signatures, convert file sizes, and create a printable resume.">
+<title>Application Tools | Jobs Info With AKS</title>
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="tools.css">
+<script src="application-tools.js" defer></script>
+<script src="clock.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a class="brand" href="./"><span class="logo">AKS</span><span>Jobs Info With <em>AKS</em><small>APPLICATION TOOLS</small></span></a>
+<nav aria-label="Main navigation"><a href="./">Home</a><a href="#photo">Photo editor</a><a href="#resume">Resume builder</a><a href="#convert">Size converter</a></nav>
+<time class="site-clock" data-ist></time>
+</div></header>
+<main id="main" class="wrap tools-main">
+<h1>Application tools</h1>
+<p class="muted">Prepare your photo, signature and resume. Your files and form entries are processed in this browser.</p>
+<section id="photo" class="tool-section" aria-labelledby="photo-title">
+<h2 id="photo-title">Photo & signature editor</h2>
+<p>Copy the dimensions and file-size limit from your application notice. Use Crop for a filled frame or Fit to keep the entire image.</p>
+<div class="tool-layout">
+<form id="photo-form" class="tool-panel">
+<label>1. Choose a photo or signature<input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp" required></label>
+<p id="original-size" class="muted" role="status"></p>
+<fieldset><legend>2. Set the output dimensions</legend>
+<div class="tool-fields">
+<label>Width (px)<input id="photo-width" type="number" min="1" max="4096" required></label>
+<label>Height (px)<input id="photo-height" type="number" min="1" max="4096" required></label>
+<label>Framing<select id="photo-fit"><option value="crop">Crop to fill</option><option value="fit">Fit entire image</option></select></label>
+<label>Rotation<select id="photo-rotate"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+</div>
+</fieldset>
+<fieldset><legend>3. Set the format and file-size limit</legend>
+<div class="tool-fields">
+<label>Format<select id="photo-format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
+<label>Quality (%)<input id="photo-quality" type="number" min="10" max="100" value="92" required></label>
+<label>Maximum file size (optional)<input id="photo-limit" type="number" min="0.01" max="1000000000" step="any" placeholder="e.g. 50"></label>
+<label>File-size unit<select id="photo-unit"><option>KB</option><option>MB</option><option>Bytes</option></select></label>
+</div>
+<p class="muted">JPG and WebP can lower quality to try to meet the limit. PNG uses lossless compression.</p>
+</fieldset>
+<div class="tool-actions"><button class="primary" type="submit">Generate preview</button><button class="outline" type="reset">Reset</button></div>
+</form>
+<div class="tool-panel preview-panel">
+<h3>4. Preview and export</h3>
+<p id="photo-status" role="status">Choose an image to begin.</p>
+<div id="photo-print" class="photo-preview"><img id="photo-output" alt="Edited photo preview" hidden></div>
+<div class="tool-actions"><a id="photo-download" class="primary" hidden>Download photo</a><button id="print-photo" class="outline" type="button" disabled>Print photo</button></div>
+</div>
+</div>
+</section>
+<section id="convert" class="tool-section" aria-labelledby="convert-title">
+<h2 id="convert-title">Size converter</h2>
+<div class="tool-layout">
+<div class="tool-panel">
+<h3>File size</h3>
+<div class="tool-fields">
+<label>Size<input id="size-value" type="number" min="0" step="any" value="50"></label>
+<label>Unit<select id="size-unit"><option>KB</option><option>MB</option><option>Bytes</option></select></label>
+</div>
+<p id="size-result" role="status"></p>
+<p class="muted">1 KB = 1,000 bytes. 1 MB = 1,000 KB.</p>
+</div>
+<div class="tool-panel">
+<h3>Photo dimensions to pixels</h3>
+<div class="tool-fields">
+<label>Width<input id="convert-width" type="number" min="0.01" step="any" value="3.5"></label>
+<label>Height<input id="convert-height" type="number" min="0.01" step="any" value="4.5"></label>
+<label>Unit<select id="convert-unit"><option value="cm">Centimetres</option><option value="in">Inches</option></select></label>
+<label>Pixels per inch (PPI)<input id="convert-ppi" type="number" min="1" max="2400" step="1" value="300"></label>
+</div>
+<p id="dimension-result" role="status"></p>
+<button class="outline" id="use-dimensions" type="button">Use in photo editor</button>
+</div>
+</div>
+</section>
+<section id="resume" class="tool-section" aria-labelledby="resume-title">
+<h2 id="resume-title">Resume builder</h2>
+<p>Enter your details and check the live preview. Print the current draft or choose <strong>Save as PDF</strong> in the print dialog.</p>
+<div class="tool-layout">
+<form id="resume-form" class="tool-panel">
+<fieldset><legend>1. Contact details</legend><div class="tool-fields">
+<label>Full name<input name="fullName" autocomplete="name" maxlength="100"></label>
+<label>Role or headline<input name="headline" maxlength="120"></label>
+<label>Email<input name="email" type="email" autocomplete="email" maxlength="120"></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="50"></label>
+<label>City<input name="city" autocomplete="address-level2" maxlength="100"></label>
+<label>Portfolio or LinkedIn<input name="portfolio" maxlength="200"></label>
+</div></fieldset>
+<fieldset><legend>2. Profile and experience</legend>
+<label>Professional summary<textarea name="summary" rows="3" maxlength="2500"></textarea></label>
+<label>Experience or internships<textarea name="experience" rows="4" maxlength="5000" placeholder="Role, employer, dates and achievements"></textarea></label>
+<label>Projects<textarea name="projects" rows="3" maxlength="4000"></textarea></label>
+</fieldset>
+<fieldset><legend>3. Education and skills</legend>
+<label>Education<textarea name="education" rows="3" maxlength="4000" placeholder="Qualification, institution and year"></textarea></label>
+<label>Skills<textarea name="skills" rows="2" maxlength="2000"></textarea></label>
+<label>Certifications or achievements<textarea name="certificates" rows="3" maxlength="3000"></textarea></label>
+</fieldset>
+<div class="tool-actions"><button class="primary" id="print-resume" type="button" disabled>Print / Save PDF</button><button class="outline" id="download-resume" type="button" disabled>Download text</button><button class="outline" type="reset">Clear form</button></div>
+</form>
+<div class="tool-panel preview-panel">
+<h3>Live preview</h3>
+<p id="resume-empty" class="muted">Your resume will appear as you type.</p>
+<div id="resume-print" class="resume-preview" hidden></div>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Jobs Info With AKS</div></footer>
+</body>
+</html>

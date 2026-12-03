@@ -6,3 +6,6 @@
 .recruitment-facts div{background:#edf3ff;border-radius:9px;padding:10px 12px}
 .recruitment-facts dt{font-weight:730}
 .recruitment-facts dd{margin:0;color:var(--muted)}
+.site-clock{font-size:.87rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.nav nav a,.site-clock{white-space:nowrap}
+@media(max-width:1060px){.nav{flex-wrap:wrap;padding-block:10px}.nav nav{order:3;width:100%;gap:12px;flex-wrap:wrap}}

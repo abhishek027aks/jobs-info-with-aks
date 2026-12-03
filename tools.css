@@ -1,0 +1,32 @@
+.tools-main{padding-block:34px 48px}
+.tools-main h1{font-size:clamp(2.5rem,6vw,4rem)}
+.tool-section{margin-top:32px;scroll-margin-top:16px}
+.tool-layout,.tool-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tool-panel{min-width:0;padding:17px;background:#fff;border:1px solid var(--line);border-radius:15px}
+.tool-panel fieldset{min-width:0;margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:9px}
+.tool-panel legend{font-weight:750;padding-inline:4px}
+.tool-panel fieldset>label+label{margin-top:10px}
+.tool-panel input[type=file]{height:auto}
+.tool-panel textarea{font:inherit;resize:vertical;padding:8px;border:1px solid #aab9d0;border-radius:9px;color:var(--navy)}
+.tool-panel input:disabled,.tool-panel button:disabled{opacity:.58;cursor:default}
+.tool-panel output,.tool-panel [role=status]{overflow-wrap:anywhere;margin-block:9px}
+.tool-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+[hidden]{display:none!important}
+.photo-preview img{display:block;max-width:100%;max-height:420px;object-fit:contain;border:1px solid var(--line)}
+.resume-preview{overflow-wrap:anywhere;padding:18px;border:1px solid var(--line);background:#fff;color:#111}
+.resume-preview h2{font-size:1.65rem;margin-bottom:.3em}
+.resume-preview h3{font-size:1rem;margin-top:1em;border-bottom:1px solid #aab9d0;padding-bottom:.2em}
+.resume-preview p{white-space:pre-wrap}
+@media(max-width:760px){.tool-layout{grid-template-columns:1fr}}
+@media(max-width:420px){.tool-fields{grid-template-columns:1fr}}
+@media print{
+  @page{margin:16mm}
+  body{background:#fff;color:#111}
+  body[data-print] :is(header,footer,.skip,.tools-main>h1,.tools-main>p){display:none!important}
+  body[data-print] .tool-section{display:none;margin:0}
+  body[data-print=photo] #photo,body[data-print=resume] #resume{display:block}
+  body[data-print] .tool-section>h2,body[data-print] .tool-section>p,body[data-print] .tool-panel:not(.preview-panel),body[data-print] .preview-panel>:not(.photo-preview,.resume-preview){display:none!important}
+  body[data-print] :is(.tools-main,.tool-layout,.preview-panel,.resume-preview){display:block;width:auto;padding:0;border:0}
+  .photo-preview img{max-width:100%;max-height:230mm;border:0}
+  .resume-preview h3{break-after:avoid}
+}
