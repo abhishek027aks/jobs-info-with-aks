@@ -17,3 +17,8 @@
 .site-speed button{min-height:32px;padding:4px 9px;font-size:.85rem}
 .site-speed button:disabled{opacity:.65;cursor:wait}
 @media print{.site-status{display:none}}
+.site-youtube{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:3px 9px;background:#a91822;border-radius:8px;color:#fff;text-decoration:none;font-size:.86rem;font-weight:760}
+.site-youtube:hover{background:#88111a;text-decoration:underline}
+.footer-youtube{display:inline-block;margin:0 0 0 12px;color:#fff;font-weight:700}
+.desk-footer .footer-youtube{margin:0}
+@media(max-width:620px){.footer-youtube{margin:5px 0 0}.site-youtube{min-height:36px}}
