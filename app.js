@@ -8,7 +8,7 @@ const sources = [
   ["uppsc", "Uttar Pradesh Public Service Commission", "Government", ["Graduate"], "Find Uttar Pradesh state recruitment, including teaching and specialist posts when advertised.", "https://uppsc.up.nic.in/"],
   ["ncs", "National Career Service", "Public & private", ["10th / 12th", "ITI / Diploma", "Graduate"], "Explore listings, job fairs and work from home opportunities through India's public employment portal.", "https://ncs.gov.in/"],
   ["tcs", "TCS Careers", "Private", ["Graduate"], "Find entry-level and experienced roles in technology and business services.", "https://www.tcs.com/careers/india"],
-  ["apprentice", "Apprenticeship India", "Apprenticeship", ["10th / 12th", "ITI / Diploma", "Graduate"], "Browse trade apprenticeships and check eligibility, stipend and duration for each opportunity.", "https://apprenticeshipindia.gov.in/"],
+  ["apprentice", "Apprenticeship India", "Apprenticeship", ["10th / 12th", "ITI / Diploma", "Graduate"], "Browse trade apprenticeships and check eligibility, stipend and duration for each opportunity.", "https://www.apprenticeshipindia.gov.in/"],
   ["nats", "National Apprenticeship Training Scheme", "Apprenticeship", ["ITI / Diploma", "Graduate"], "Explore training opportunities for eligible diploma holders and graduates.", "https://nats.education.gov.in/"]
 ];
 
