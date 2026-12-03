@@ -2,8 +2,7 @@
 
 const istFormatter = new Intl.DateTimeFormat("en-IN", {
   timeZone: "Asia/Kolkata",
-  dateStyle: "medium",
-  timeStyle: "medium"
+  weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true
 });
 
 function updateClock() {

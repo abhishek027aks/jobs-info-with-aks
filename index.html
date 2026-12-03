@@ -7,15 +7,15 @@
 <title>Jobs Info With AKS | India Job Search</title>
 <link rel="stylesheet" href="style.css?v=9">
 <script src="app.js?v=3" defer></script>
-<link rel="stylesheet" href="dashboard.css?v=3">
-<script src="clock.js" defer></script><script src="dashboard.js?v=3" defer></script>
+<link rel="stylesheet" href="dashboard.css?v=4">
+<script src="clock.js?v=2 defer></script><script src="dashboard.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="desk-header">
-<div class="wrap desk-top">
+<header class="desk-header list-header">
+<div class="wrap list-masthead"><div class="list-brand-block">
 <a class="brand" href="./"><span class="logo">AKS</span><span>Jobs Info With AKS<small>India Job Search &amp; Career Guide</small></span></a>
-<form id="site-search" class="desk-search" role="search">
+<time class="site-clock list-clock" data-ist></time></div></div><div class="wrap list-search-row"><form id="site-search" class="desk-search" role="search">
 <label class="sr-only" for="site-query">Search jobs, exams and tools</label>
 <input type="search" id="site-query" placeholder="Search jobs, exams, admit cards…" required>
 <button class="outline" type="submit">Search</button>
@@ -26,7 +26,7 @@
 </div>
 </div>
 <nav class="wrap desk-nav simple-nav" aria-label="Main navigation">
-<a href="ccl-apprenticeship.html">CCL form</a><a href="#admit-cards">Admit cards</a><a href="#exam-results">Results</a><a href="#application-tools">Tools</a><button class="plain" type="button" id="saved" aria-pressed="false">Saved</button>
+<a href="#latest-jobs">Latest Forms</a><a href="#admit-cards">Admit Cards</a><a href="#exam-results">Results</a><a href="#answer-keys">Answer Keys</a><a href="#form-help">Documents</a><a href="#syllabus">Syllabus</a><a href="#application-tools">Tools</a><button class="plain" type="button" id="saved" aria-pressed="false">Saved</button>
 </nav>
 </header>
 
@@ -42,10 +42,16 @@
 <div><h1 id="home-title">Find a form</h1><p>CCL Apprenticeship · 1,181 seats · Last date 22 December 2026</p></div>
 <a class="primary" href="ccl-apprenticeship.html">CCL form details &amp; apply</a>
 </section>
+<nav class="list-shortcuts" aria-label="Popular links">
+<a href="ccl-apprenticeship.html">CCL Apprenticeship</a>
+<a href="tools.html#photo">Photo &amp; Signature</a>
+<a href="tools.html#resume">Resume Builder</a>
+<a href="tools.html#pdf">PDF Editor</a>
+</nav>
 <div class="form-boards desk-section">
 <section class="desk-box" id="latest-jobs" aria-labelledby="latest-title">
-<div class="desk-box-head"><h2 id="latest-title">Other Forms</h2><a href="#jobs">All portals</a></div>
-<ul class="desk-list">
+<div class="desk-box-head"><h2 id="latest-title">Latest Forms</h2><a href="#jobs">All portals</a></div>
+<ul class="desk-list"><li><a href="ccl-apprenticeship.html">CCL Apprenticeship 2026–27</a></li>
 <li><a href="https://ssc.gov.in/home/apply"><strong>SSC exam applications</strong><small>Official application portal</small></a></li>
 <li><a href="https://upsconline.nic.in/"><strong>UPSC exam applications</strong><small>Official candidate portal</small></a></li>
 </ul>
@@ -78,9 +84,9 @@
 <a href="tools.html#ocr"><strong>Image to Text</strong><small>English and Hindi OCR</small></a>
 </nav>
 </section>
-<details class="desk-box simple-more" id="more-resources">
-<summary>More help and official links</summary>
-<div class="desk-pair desk-section">
+<div class="form-boards desk-section supporting-boards" id="more-resources">
+
+
 <section class="desk-box" id="form-help" aria-labelledby="form-help-title">
 <div class="desk-box-head"><h2 id="form-help-title">Form Help</h2></div>
 <ul class="desk-list">
@@ -97,9 +103,7 @@
 <li><a href="https://ssc.gov.in/for-candidates/syllabus">SSC syllabus</a></li>
 <li><a href="https://www.upsc.gov.in/previous-exam-details/">UPSC papers and answer keys</a></li>
 </ul>
-</section>
-</div>
-<section class="desk-box" id="important-notices" aria-labelledby="notices-title">
+</section><section class="desk-box" id="important-notices" aria-labelledby="notices-title">
 <div class="desk-box-head"><h2 id="notices-title">Important Notifications</h2></div>
 <ul class="desk-list">
 <li><a href="ccl-apprenticeship.html#apply"><span><strong>CCL application and eligibility notice</strong><small>NAPS for Trade and Fresher · NATS for Technician and Graduate</small></span></a></li>
@@ -107,7 +111,7 @@
 <li><a href="https://www.rrbcdg.gov.in/employment-notices.php"><span><strong>Railway employment notices</strong><small>RRB Chandigarh</small></span></a></li>
 </ul>
 </section>
-<section id="resources" class="desk-section" aria-labelledby="resources-title">
+</div><details class="desk-box simple-more"><summary>Exam preparation and career chat</summary><section id="resources" class="desk-section" aria-labelledby="resources-title">
 <h2 id="resources-title">Exam Preparation</h2>
 <div class="cards resource-grid">
 <article id="syllabus"><h3>Syllabus</h3><p>Check the syllabus published for your exam.</p><a href="https://ssc.gov.in/for-candidates/syllabus">Open SSC syllabus</a></article>
@@ -153,7 +157,7 @@
 <section id="about"><img src="portrait.png" alt="Portrait of AKS" width="60" height="60"><div><strong>Jobs Info With AKS</strong><p>Independent recruitment and exam guide.</p></div></section>
 <div><strong>Quick links</strong><p><a href="#jobs">Official portals</a> · <a href="#application-tools">Tools</a> · <a href="#privacy">Privacy</a></p></div>
 <div id="privacy"><strong>Privacy</strong><p>Profile and bookmarks stay in this browser. Application tools process your files on your device.</p></div>
-<time class="site-clock" data-ist></time>
+
 </div></footer>
 <dialog id="profile-dialog" aria-labelledby="profile-title">
 <div class="dialog-head"><h2 id="profile-title">My profile</h2><form method="dialog"><button class="outline" aria-label="Close profile">✕</button></form></div>

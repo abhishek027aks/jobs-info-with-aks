@@ -100,3 +100,25 @@
 .simple-nav{gap:2px 12px}
 .form-intro p{font-size:1rem;font-weight:700}
 @media(max-width:670px){.simple-more .search{grid-template-columns:1fr}.form-intro{padding:13px 14px}.form-intro h1{font-size:1.7rem}.form-boards{gap:8px}}
+.list-header{background:#fff}
+.list-masthead{width:100%;background:linear-gradient(110deg,#132c58,#194d71);color:#fff}
+.list-brand-block{display:grid;justify-items:center;gap:9px;padding:20px 14px 16px}
+.list-brand-block .brand{color:#fff;font-size:clamp(1.45rem,4vw,2.35rem);letter-spacing:-.045em}
+.list-brand-block .logo{background:#fff;color:#16345f;letter-spacing:-.04em}
+.list-brand-block .brand small{color:#d9eaff;font-size:.82rem;letter-spacing:0;font-weight:550}
+.list-clock{color:#fff;background:#071f3c66;border:1px solid #b5d2ed65;border-radius:30px;padding:5px 12px;font-weight:660;white-space:normal;text-align:center}
+.list-search-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding-block:9px}
+.list-search-row .desk-search{flex:1;max-width:530px}
+.list-header .desk-nav a,.list-header .desk-nav .plain{font-size:.95rem}
+.list-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.list-shortcuts a{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;min-height:44px;background:#214e87;color:#fff;border-radius:7px;text-decoration:none;font-weight:740;line-height:1.2}
+.list-shortcuts a:nth-child(2){background:#176459}
+.list-shortcuts a:nth-child(3){background:#5b3c8b}
+.list-shortcuts a:nth-child(4){background:#785026}
+.list-shortcuts a:hover{text-decoration:underline}
+.form-boards .desk-box{padding:0;overflow:hidden}
+.form-boards .desk-box-head{background:#e3edfa;color:#18365f;margin:0;padding:9px 12px;border-bottom:1px solid #ccdcf1}
+.form-boards .desk-list{padding:0 12px}
+.form-boards .desk-list li:first-child{border:0}
+.supporting-boards{margin-bottom:14px}
+@media(max-width:680px){.list-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.list-search-row{flex-wrap:wrap}.list-search-row .desk-search{min-width:100%}.list-brand-block{padding-block:14px}}
