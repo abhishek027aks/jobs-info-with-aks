@@ -17,7 +17,7 @@
   const siteQuery = byId("site-query");
   const searchResults = byId("site-results");
   const pageLinks = [...document.querySelectorAll(
-    "#latest-jobs li a, #important-notices li a, #admit-cards li a, #exam-results li a, .desk-tools a, #resources article a"
+    "#latest-jobs li a, #important-notices li a, #admit-cards li a, #exam-results li a, #form-help li a, #answer-keys li a, .desk-tools a, #resources article a"
   )].map(link => ({
     title: (link.querySelector("strong") ?? link).textContent.trim(),
     text: link.textContent + " " + (link.closest("section")?.querySelector("h2")?.textContent ?? ""),
