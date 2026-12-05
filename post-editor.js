@@ -64,6 +64,7 @@ postForm.addEventListener("submit", async event => {
       category: fields.get("category"),
       deadline: fields.get("deadline"),
       notice: officialUrl(fields.get("notice")),
+      noticeLabel: editingPost?.noticeLabel,
       apply: officialUrl(fields.get("apply")),
       publishedAt: editingPost?.publishedAt || new Date().toISOString(),
       visibleFrom

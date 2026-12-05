@@ -24,7 +24,7 @@ function renderPost(post, preview = false) {
     image.loading = "lazy";
     details.append(image);
   }
-  for (const [label, value] of [["Official notice", post.notice], ["Apply on official site", post.apply]]) {
+  for (const [label, value] of [[post.noticeLabel || "Official notice", post.notice], ["Apply on official site", post.apply]]) {
     if (!value) continue;
     const url = URL.canParse(value) ? new URL(value) : null;
     if (url?.protocol !== "https:" || url.username || url.password) continue;
