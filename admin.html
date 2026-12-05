@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Add Post | Jobs Info With AKS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="posts.css">
+<script src="clock.js?v=3" defer></script>
+<script src="posts.js" defer></script><script src="post-editor.js" defer></script>
+</head>
+<body>
+<main class="posts-wrap">
+<header class="posts-header"><a href="./">← Website</a><time data-ist></time><button type="button" data-speed-test>Check internet speed</button><span data-speed-output role="status"></span></header>
+<h1>Add a post</h1>
+<form id="post-form" class="post-panel">
+<div class="post-fields">
+<label>Post title<input name="title" required maxlength="160"></label>
+<label>Category<select name="category"><option>Job</option><option>Admit Card</option><option>Result</option><option>Answer Key</option><option>Syllabus</option><option>Admission</option><option>News</option></select></label>
+<label>Organization<input name="organization" required maxlength="120"></label>
+<label>Last date (optional)<input name="deadline" type="date"></label>
+</div>
+<label>Details<textarea name="details" required maxlength="12000" rows="9" placeholder="Write the vacancies, eligibility, fees and steps to apply."></textarea></label>
+<label>Official notice URL<input name="notice" type="url" required placeholder="https://"></label>
+<label>Official application URL (optional)<input name="apply" type="url" placeholder="https://"></label>
+<label>Poster (optional, JPG/PNG/WebP up to 350 KB)<input name="poster" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label class="post-check"><input name="verified" type="checkbox" required> I checked these details and links against the official source.</label>
+<button type="submit">Preview post</button>
+</form>
+<section id="publish-panel" class="post-panel" hidden>
+<h2>Preview</h2>
+<div id="preview"></div>
+<label for="publish-key">GitHub publish token<input id="publish-key" type="password" autocomplete="off" spellcheck="false"></label>
+<p>For first-time setup, create a fine-grained token for just this repository with <strong>Contents: Read and write</strong>. The dashboard sends the token directly to GitHub and clears the field on publish.</p>
+<p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create GitHub token</a></p>
+<button id="publish-post" type="button">Publish post</button>
+</section>
+<p id="post-status" role="status"></p>
+<a id="published-link" hidden>Open public post</a>
+<footer><a href="https://www.youtube.com/@JOBSINFOWITHAKS">Jobs Info With AKS on YouTube</a></footer>
+</main>
+</body>
+</html>

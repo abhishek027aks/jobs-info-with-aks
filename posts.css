@@ -1,0 +1,15 @@
+.posts-wrap { max-width: 800px; margin: auto; padding: 20px; }
+.posts-header { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.post-panel { background: white; border: 1px solid #d7e0ef; border-radius: 14px; padding: clamp(16px, 4vw, 28px); margin: 18px 0; }
+.post-panel label { display: grid; gap: 5px; margin-bottom: 14px; font-weight: 600; }
+.post-panel input, .post-panel select, .post-panel textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #93a4c0; border-radius: 7px; font: inherit; }
+.post-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0 16px; }
+.post-panel .post-check { display: flex; align-items: baseline; }
+.post-check input { width: auto; }
+.post-panel button { border: 0; border-radius: 8px; color: white; background: #174aab; padding: 10px 16px; font: inherit; cursor: pointer; }
+.post-panel button:disabled { opacity: .6; cursor: wait; }
+.post-entry { margin-bottom: 12px; }
+.post-entry p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.post-entry img { display: block; max-width: 100%; max-height: 540px; height: auto; margin: 12px 0; }
+.post-entry a { display: inline-block; margin-right: 14px; }
+.post-entry summary { cursor: pointer; font-weight: 650; }
