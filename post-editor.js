@@ -8,6 +8,11 @@ const postStatus = document.querySelector("#post-status");
 const publishedLink = document.querySelector("#published-link");
 const contentsUrl = "https://api.github.com/repos/abhishek027aks/jobs-info-with-aks/contents/posts.json";
 let draft;
+let editingPost;
+let restoredPoster = "";
+const draftKey = "aks-post-editor-draft";
+const manageList = document.querySelector("#manage-posts");
+const editorTitle = document.querySelector("#editor-title");
 
 function officialUrl(value) {
   if (!value) return "";
@@ -50,15 +55,18 @@ postForm.addEventListener("submit", async event => {
     const organization = fields.get("organization").trim();
     const details = fields.get("details").trim();
     if (!title || !organization || !details) throw new Error("Fill in the title, organization and details.");
-    const poster = await readPoster(fields.get("poster"));
+    const poster = await readPoster(fields.get("poster")) || (fields.get("removePoster") ? "" : restoredPoster);
+    const schedule = fields.get("schedule");
+    const visibleFrom = schedule ? new Date(schedule + ":00+05:30").toISOString() : "";
     draft = {
-      id: crypto.randomUUID(),
+      id: editingPost?.id || crypto.randomUUID(),
       title, organization, details, poster,
       category: fields.get("category"),
       deadline: fields.get("deadline"),
       notice: officialUrl(fields.get("notice")),
       apply: officialUrl(fields.get("apply")),
-      publishedAt: new Date().toISOString()
+      publishedAt: editingPost?.publishedAt || new Date().toISOString(),
+      visibleFrom
     };
     document.querySelector("#preview").replaceChildren(renderPost(draft, true));
     publishPanel.hidden = false;
@@ -79,59 +87,198 @@ function encodeFile(value) {
   return btoa(binary);
 }
 
-publishButton.addEventListener("click", async () => {
-  const post = draft;
+
+function githubHeaders() {
   const token = tokenField.value.trim();
-  if (!post || !token) {
-    postStatus.textContent = "Enter your GitHub publish token.";
+  if (!token) {
     tokenField.focus();
-    return;
+    throw new Error("Enter your GitHub publish token.");
   }
-  publishButton.disabled = true;
+  return { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
+}
+
+async function readPosts(headers) {
+  const current = await fetch(contentsUrl + "?ref=main", { headers, cache: "no-store" });
+  if (!current.ok) throw new Error("Could not load posts. Check the GitHub token and repository access.");
+  const { sha, content, encoding } = await current.json();
+  if (encoding === "base64" && content) {
+    const json = new TextDecoder().decode(Uint8Array.from(atob(content), character => character.charCodeAt(0)));
+    return { sha, posts: JSON.parse(json) };
+  }
+  const raw = await fetch(contentsUrl + "?ref=main", {
+    headers: { ...headers, Accept: "application/vnd.github.raw+json" }, cache: "no-store"
+  });
+  if (!raw.ok) throw new Error("Could not read posts from GitHub.");
+  return { sha, posts: await raw.json() };
+}
+
+async function writePosts(headers, sha, posts, message) {
+  const response = await fetch(contentsUrl, {
+    method: "PUT",
+    headers: { ...headers, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      branch: "main", sha, message,
+      content: encodeFile(JSON.stringify(posts, null, 2) + "\n")
+    })
+  });
+  if (response.status === 409 || response.status === 422) throw new Error("GitHub rejected the update. Reload posts and try again.");
+  if (!response.ok) throw new Error("Could not save. Check the token's Contents permission.");
+}
+
+function notifyOwner(message) {
+  postStatus.textContent = message;
+  postStatus.scrollIntoView({ block: "nearest" });
+}
+
+let busy = false;
+async function runGitHub(action) {
+  if (busy) return;
+  busy = true;
+  manageList.inert = true;
   postForm.inert = true;
-  tokenField.value = "";
-  postStatus.textContent = "Publishing to GitHub…";
-  const headers = {
-    Authorization: "Bearer " + token,
-    Accept: "application/vnd.github+json"
-  };
+  publishButton.disabled = true;
   try {
-    const current = await fetch(contentsUrl + "?ref=main", { headers, cache: "no-store" });
-    if (!current.ok) throw new Error("GitHub could not open the posts file. Check the token and repository access.");
-    const { sha, content, encoding } = await current.json();
-    let json;
-    if (encoding === "base64" && content) {
-      json = new TextDecoder().decode(Uint8Array.from(atob(content), character => character.charCodeAt(0)));
-    } else {
-      const raw = await fetch(contentsUrl + "?ref=main", { headers: { ...headers, Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
-      if (!raw.ok) throw new Error("GitHub could not read the posts. Try again.");
-      json = await raw.text();
-    }
-    const posts = JSON.parse(json);
-    if (!posts.some(existing => existing.id === post.id)) {
-      const response = await fetch(contentsUrl, {
-        method: "PUT",
-        headers: { ...headers, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          branch: "main", sha, message: "Publish post: " + post.title,
-          content: encodeFile(JSON.stringify([post, ...posts], null, 2) + "\n")
-        })
-      });
-      if (response.status === 409 || response.status === 422) {
-        throw new Error("GitHub rejected the update. Re-enter the token and retry. Your preview is still available.");
-      }
-      if (!response.ok) throw new Error("GitHub could not publish. Check that the token has Contents: Read and write.");
-    }
-    postForm.reset();
-    publishPanel.hidden = true;
-    draft = undefined;
-    publishedLink.href = "./#post-" + post.id;
-    publishedLink.hidden = false;
-    postStatus.textContent = "Saved to GitHub. The post will appear after GitHub Pages deploys.";
+    const headers = githubHeaders();
+    notifyOwner("Working with GitHub…");
+    await action(headers);
   } catch (error) {
-    postStatus.textContent = error.message;
+    notifyOwner(error.message);
   } finally {
+    busy = false;
+    manageList.inert = false;
     postForm.inert = false;
     publishButton.disabled = false;
   }
+}
+
+function scheduleInput(iso) {
+  if (!iso) return "";
+  return new Date(Date.parse(iso) + 330 * 60000).toISOString().slice(0, 16);
+}
+
+function fillEditor(values = {}, basePost, poster = "") {
+  postForm.reset();
+  for (const name of ["title", "category", "organization", "deadline", "details", "notice", "apply", "schedule"]) {
+    if (values[name] != null) postForm.elements[name].value = values[name];
+  }
+  postForm.elements.verified.checked = values.verified === true;
+  editingPost = basePost;
+  restoredPoster = poster;
+  document.querySelector("#remove-poster-label").hidden = !poster;
+  editorTitle.textContent = editingPost ? "Edit post" : "Add a post";
+  publishPanel.hidden = true;
+  publishedLink.hidden = true;
+  draft = undefined;
+}
+
+function showManagedPosts(posts) {
+  manageList.replaceChildren();
+  if (!posts.length) {
+    const empty = document.createElement("li");
+    empty.textContent = "No dashboard posts yet.";
+    manageList.append(empty);
+  }
+  for (const post of posts) {
+    const row = document.createElement("li");
+    const scheduled = Date.parse(post.visibleFrom) > Date.now();
+    row.append(document.createTextNode(post.title + (scheduled ? " · Scheduled" : " · Published") + " "));
+    const edit = document.createElement("button");
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => {
+      fillEditor({ ...post, schedule: scheduleInput(post.visibleFrom) }, post, post.poster);
+      editorTitle.scrollIntoView({ block: "start" });
+    });
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.addEventListener("click", () => {
+      if (!window.confirm("Delete this post from the website?\n\n" + post.title)) return;
+      runGitHub(async headers => {
+        const current = await readPosts(headers);
+        const latest = current.posts.find(item => item.id === post.id);
+        if (JSON.stringify(latest) !== JSON.stringify(post)) throw new Error("This post changed. Reload the list before deleting it.");
+        const remaining = current.posts.filter(item => item.id !== post.id);
+        await writePosts(headers, current.sha, remaining, "Delete post: " + post.title);
+        if (editingPost?.id === post.id) fillEditor();
+        showManagedPosts(remaining);
+        notifyOwner("Post deleted in GitHub. The homepage updates after GitHub Pages deploys.");
+      });
+    });
+    row.append(edit, remove);
+    manageList.append(row);
+  }
+}
+
+document.querySelector("#load-posts").addEventListener("click", () => runGitHub(async headers => {
+  const { posts } = await readPosts(headers);
+  showManagedPosts(posts);
+  notifyOwner("Posts loaded.");
+}));
+
+document.querySelector("#new-post").addEventListener("click", () => {
+  if (postForm.elements.title.value && !window.confirm("Clear the current editor? Save a draft first if needed.")) return;
+  fillEditor();
+});
+
+document.querySelector("#save-draft").addEventListener("click", async () => {
+  const saveButton = document.querySelector("#save-draft");
+  saveButton.disabled = true;
+  try {
+    const fields = new FormData(postForm);
+    const values = Object.fromEntries([...fields].filter(([, value]) => typeof value === "string"));
+    values.verified = fields.has("verified");
+    const poster = await readPoster(fields.get("poster")) || (fields.has("removePoster") ? "" : restoredPoster);
+    localStorage.setItem(draftKey, JSON.stringify({ values, poster, editingPost }));
+    notifyOwner("Draft saved in this browser.");
+  } catch (error) {
+    notifyOwner("Could not save draft. " + error.message);
+  } finally {
+    saveButton.disabled = false;
+  }
+});
+
+document.querySelector("#restore-draft").addEventListener("click", () => {
+  try {
+    const stored = JSON.parse(localStorage.getItem(draftKey));
+    if (!stored) return notifyOwner("No saved draft in this browser.");
+    if (postForm.elements.title.value && !window.confirm("Replace the current editor with the saved draft?")) return;
+    fillEditor(stored.values, stored.editingPost, stored.poster);
+    notifyOwner("Draft restored.");
+  } catch (error) {
+    notifyOwner("Could not restore the draft. " + error.message);
+  }
+});
+
+document.querySelector("#clear-draft").addEventListener("click", () => {
+  if (!window.confirm("Delete the draft saved in this browser?")) return;
+  try {
+    localStorage.removeItem(draftKey);
+    notifyOwner("Saved draft cleared.");
+  } catch (error) {
+    notifyOwner("Could not clear the saved draft. " + error.message);
+  }
+});
+
+publishButton.addEventListener("click", () => {
+  const post = draft;
+  const basePost = editingPost;
+  if (!post) return;
+  runGitHub(async headers => {
+    const current = await readPosts(headers);
+    const latest = current.posts.find(item => item.id === post.id);
+    const samePost = JSON.stringify(latest) === JSON.stringify(post);
+    if (!samePost && JSON.stringify(latest) !== JSON.stringify(basePost)) {
+      throw new Error("This post changed in GitHub. Reload it before editing again.");
+    }
+    const posts = latest
+      ? current.posts.map(item => item.id === post.id ? post : item)
+      : [post, ...current.posts];
+    if (!samePost) await writePosts(headers, current.sha, posts, (basePost ? "Edit post: " : "Publish post: ") + post.title);
+    fillEditor();
+    showManagedPosts(posts);
+    publishedLink.href = "./#post-" + post.id;
+    publishedLink.hidden = Date.parse(post.visibleFrom) > Date.now();
+    notifyOwner(publishedLink.hidden
+      ? "Saved to GitHub. The post appears at the scheduled time after GitHub Pages deploys."
+      : "Saved to GitHub. The homepage updates after GitHub Pages deploys.");
+  });
 });

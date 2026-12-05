@@ -56,9 +56,19 @@ if (publicPosts) {
     })
     .then(posts => {
       if (!Array.isArray(posts) || !posts.length) return;
-      publicPosts.querySelector("#public-post-list").replaceChildren(...posts.map(post => renderPost(post)));
-      publicPosts.hidden = false;
-      openPostFromLink();
+      const list = publicPosts.querySelector("#public-post-list");
+      const visible = new Set();
+      function showDuePosts() {
+        for (const post of posts) {
+          if (visible.has(post.id) || (post.visibleFrom && Date.parse(post.visibleFrom) > Date.now())) continue;
+          visible.add(post.id);
+          list.append(renderPost(post));
+          publicPosts.hidden = false;
+          if (location.hash === "#post-" + post.id) openPostFromLink();
+        }
+        if (visible.size < posts.length) setTimeout(showDuePosts, 15000);
+      }
+      showDuePosts();
     })
     .catch(() => {
       if (location.hash.startsWith("#post-")) {

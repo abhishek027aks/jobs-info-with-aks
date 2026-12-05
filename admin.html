@@ -13,7 +13,19 @@
 <body>
 <main class="posts-wrap">
 <header class="posts-header"><a href="./">← Website</a><time data-ist></time><button type="button" data-speed-test>Check internet speed</button><span data-speed-output role="status"></span></header>
-<h1>Add a post</h1>
+<h1>Manage posts</h1>
+<section class="post-panel">
+<h2>GitHub access</h2>
+<label for="publish-key">GitHub publish token<input id="publish-key" type="password" autocomplete="off" spellcheck="false"></label>
+<p>Use a fine-grained token for this repository with <strong>Contents: Read and write</strong>. Keep it private.</p>
+<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create GitHub token</a>
+</section>
+<section class="post-panel" aria-labelledby="manage-title">
+<h2 id="manage-title">Published and scheduled posts</h2>
+<button type="button" id="load-posts">Load posts from GitHub</button>
+<ul id="manage-posts"></ul>
+</section>
+<h2 id="editor-title">Add a post</h2>
 <form id="post-form" class="post-panel">
 <div class="post-fields">
 <label>Post title<input name="title" required maxlength="160"></label>
@@ -21,19 +33,23 @@
 <label>Organization<input name="organization" required maxlength="120"></label>
 <label>Last date (optional)<input name="deadline" type="date"></label>
 </div>
+<label>Show on website from (optional, IST)<input name="schedule" type="datetime-local" min="2000-01-01T00:00" max="2099-12-31T23:59"></label>
+<p>Scheduled posts appear on the homepage from this time, after GitHub Pages deploys. Their content is saved to the public repository immediately.</p>
 <label>Details<textarea name="details" required maxlength="12000" rows="9" placeholder="Write the vacancies, eligibility, fees and steps to apply."></textarea></label>
 <label>Official notice URL<input name="notice" type="url" required placeholder="https://"></label>
 <label>Official application URL (optional)<input name="apply" type="url" placeholder="https://"></label>
 <label>Poster (optional, JPG/PNG/WebP up to 350 KB)<input name="poster" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <label class="post-check"><input name="verified" type="checkbox" required> I checked these details and links against the official source.</label>
+<label class="post-check" id="remove-poster-label" hidden><input name="removePoster" type="checkbox"> Remove existing poster</label>
 <button type="submit">Preview post</button>
+<button type="button" id="save-draft">Save draft on this device</button>
+<button type="button" id="restore-draft">Restore draft</button>
+<button type="button" id="clear-draft">Delete saved draft</button>
+<button type="button" id="new-post">Start a new post</button>
 </form>
 <section id="publish-panel" class="post-panel" hidden>
 <h2>Preview</h2>
 <div id="preview"></div>
-<label for="publish-key">GitHub publish token<input id="publish-key" type="password" autocomplete="off" spellcheck="false"></label>
-<p>For first-time setup, create a fine-grained token for just this repository with <strong>Contents: Read and write</strong>. The dashboard sends the token directly to GitHub and clears the field on publish.</p>
-<p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create GitHub token</a></p>
 <button id="publish-post" type="button">Publish post</button>
 </section>
 <p id="post-status" role="status"></p>
