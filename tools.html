@@ -7,7 +7,7 @@
 <title>Application Tools | Jobs Info With AKS</title>
 <link rel="stylesheet" href="style.css?v=11">
 <link rel="stylesheet" href="tools.css?v=3">
-<script src="application-tools.js?v=3" defer></script>
+<script src="application-tools.js?v=4" defer></script>
 <script src="clock.js?v=3" defer></script><script src="document-tools.js" defer></script>
 <link rel="canonical" href="https://abhishek027aks.github.io/jobs-info-with-aks/tools.html">
 <meta property="og:site_name" content="Jobs Info With AKS">
@@ -53,13 +53,15 @@
 <label>Rotation<select id="photo-rotate"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
 </div></details>
 </fieldset>
-<fieldset><legend>3. Set the format and file-size limit</legend>
+<fieldset><legend>3. Set the format, DPI and file-size limit</legend>
 <div class="tool-fields">
 <label>Format<select id="photo-format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
 
+<label>DPI (optional)<input id="photo-dpi" type="number" min="1" max="2400" step="1" placeholder="e.g. 300" aria-describedby="photo-dpi-help"></label>
 <label>Maximum file size (optional)<input id="photo-limit" type="number" min="0.01" max="1000000000" step="any" placeholder="e.g. 50"></label>
 <label>File-size unit<select id="photo-unit"><option>KB</option><option>MB</option><option>Bytes</option></select></label>
 </div>
+<p class="muted" id="photo-dpi-help">Custom DPI is saved in JPG and PNG. It sets print density. Use width and height above to change pixels.</p>
 <details class="tool-advanced"><summary>Image quality</summary><label>Quality (%)<input id="photo-quality" type="number" min="10" max="100" value="92" required></label><p class="muted">JPG and WebP can lower quality to meet your limit. PNG uses lossless compression.</p></details>
 </fieldset>
 <details class="tool-advanced" id="background"><summary>Remove or replace background</summary>

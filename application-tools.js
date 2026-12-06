@@ -8,6 +8,7 @@ const photoFile = byId("photo-file");
 const photoWidth = byId("photo-width");
 const photoHeight = byId("photo-height");
 const photoFormat = byId("photo-format");
+const photoDpi = byId("photo-dpi");
 const photoQuality = byId("photo-quality");
 const photoStatus = byId("photo-status");
 const photoOutput = byId("photo-output");
@@ -154,13 +155,74 @@ function applyBackground(canvas, mode, format) {
   }
 }
 
-async function encodePhoto(canvas, format, quality, maxBytes, isCurrent) {
+function pngDensityChunk(dpi) {
+  const chunk = new Uint8Array(21);
+  const view = new DataView(chunk.buffer);
+  const pixelsPerMetre = Math.round(dpi / 0.0254);
+  view.setUint32(0, 9);
+  chunk.set([112, 72, 89, 115], 4); // pHYs
+  view.setUint32(8, pixelsPerMetre);
+  view.setUint32(12, pixelsPerMetre);
+  chunk[16] = 1; // Metres
+  let crc = 0xffffffff;
+  for (const byte of chunk.subarray(4, 17)) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit++) {
+      crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+    }
+  }
+  view.setUint32(17, crc ^ 0xffffffff);
+  return chunk;
+}
+
+async function setPhotoDpi(blob, dpi) {
+  if (dpi === null) return blob;
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  const view = new DataView(bytes.buffer);
+  if (blob.type === "image/jpeg") {
+    // Canvas JPEGs normally begin with JFIF APP0, where density uses units and two 16-bit values.
+    if (view.getUint16(0) !== 0xffd8) throw new Error("Could not write JPG DPI.");
+    const jfif = [74, 70, 73, 70, 0];
+    if (bytes.length >= 20 && view.getUint16(2) === 0xffe0 &&
+        view.getUint16(4) >= 16 && jfif.every((byte, index) => bytes[6 + index] === byte)) {
+      bytes[13] = 1; // Inches
+      view.setUint16(14, dpi);
+      view.setUint16(16, dpi);
+      return new Blob([bytes], { type: blob.type });
+    }
+    const segment = new Uint8Array([255, 224, 0, 16, ...jfif, 1, 2, 1, 0, 0, 0, 0, 0, 0]);
+    const header = new DataView(segment.buffer);
+    header.setUint16(12, dpi);
+    header.setUint16(14, dpi);
+    return new Blob([bytes.subarray(0, 2), segment, bytes.subarray(2)], { type: blob.type });
+  }
+
+  // PNG stores pixels per metre in a pHYs chunk before the image data.
+  if (blob.type !== "image/png" || bytes.length < 33 || view.getUint32(12) !== 0x49484452) {
+    throw new Error("Could not write PNG DPI.");
+  }
+  const parts = [bytes.subarray(0, 33), pngDensityChunk(dpi)];
+  let offset = 33;
+  while (offset + 12 <= bytes.length) {
+    const end = offset + 12 + view.getUint32(offset);
+    if (end > bytes.length) break;
+    const type = view.getUint32(offset + 4);
+    if (type === 0x49444154) {
+      parts.push(bytes.subarray(offset));
+      return new Blob(parts, { type: blob.type });
+    }
+    if (type !== 0x70485973) parts.push(bytes.subarray(offset, end));
+    offset = end;
+  }
+  throw new Error("Could not write PNG DPI.");
+}
+async function encodePhoto(canvas, format, quality, maxBytes, isCurrent, dpi) {
   const encode = value => new Promise((resolve, reject) => {
     canvas.toBlob(blob => {
       if (blob?.type === format) resolve(blob);
       else reject(new Error("This browser could not export the selected format."));
     }, format, value);
-  });
+  }).then(blob => setPhotoDpi(blob, dpi));
 
   const preferred = await encode(quality);
   if (maxBytes === null || preferred.size <= maxBytes || format === "image/png" || !isCurrent()) return preferred;
@@ -196,17 +258,22 @@ photoForm.addEventListener("submit", async event => {
   const width = photoWidth.valueAsNumber;
   const height = photoHeight.valueAsNumber;
   const format = photoFormat.value;
+  const dpi = photoDpi.value ? photoDpi.valueAsNumber : null;
+  const printDensity = dpi === null ? "" : " · " + dpi + " DPI";
   const limit = byId("photo-limit").valueAsNumber;
   const maxBytes = Number.isFinite(limit) ? Math.floor(limit * units[byId("photo-unit").value]) : null;
   photoStatus.textContent = "Generating preview…";
   try {
+    if (dpi !== null && format === "image/webp") {
+      throw new Error("Choose JPG or PNG to save a custom DPI.");
+    }
     const canvas = drawPhoto(sourceImage, width, height, byId("photo-fit").value, Number(byId("photo-rotate").value));
     const background = byId("photo-background").value;
     if (background === "transparent" && format === "image/jpeg") {
       throw new Error("Choose PNG or WebP for a transparent background.");
     }
     applyBackground(canvas, background, format);
-    const blob = await encodePhoto(canvas, format, photoQuality.valueAsNumber / 100, maxBytes, isCurrent);
+    const blob = await encodePhoto(canvas, format, photoQuality.valueAsNumber / 100, maxBytes, isCurrent, dpi);
     if (!isCurrent()) return;
     outputUrl = URL.createObjectURL(blob);
     photoOutput.src = outputUrl;
@@ -221,7 +288,7 @@ photoForm.addEventListener("submit", async event => {
     photoDownload.download = `aks-photo-${width}x${height}.${extension}`;
     photoDownload.hidden = false;
     printPhoto.disabled = false;
-    photoStatus.textContent = `Output: ${width} × ${height} px · ${formatSize(blob.size)}`;
+    photoStatus.textContent = `Output: ${width} × ${height} px${printDensity} · ${formatSize(blob.size)}`;
   } catch (error) {
     if (isCurrent()) photoStatus.textContent = error.message || "Could not create the image.";
   }
@@ -268,6 +335,7 @@ useDimensions.addEventListener("click", () => {
     photoStatus.textContent = "Wait for the image to load, then use the converted dimensions.";
   } else {
     [photoWidth.value, photoHeight.value] = dimensions;
+    photoDpi.value = byId("convert-ppi").value;
     photoWidth.dispatchEvent(new Event("input", { bubbles: true }));
   }
   photoWidth.focus();
