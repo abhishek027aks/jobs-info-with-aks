@@ -8,33 +8,36 @@
 <link rel="canonical" href="https://abhishek027aks.github.io/jobs-info-with-aks/daily-mcq.html">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="posts.css">
-<link rel="stylesheet" href="daily-mcq.css">
+<link rel="stylesheet" href="daily-mcq.css?v=2">
 <script src="clock.js?v=3" defer></script>
-<script src="daily-questions.js" defer></script>
-<script src="daily-mcq.js" defer></script>
+<script src="daily-questions.js?v=2" defer></script>
+<script src="daily-mcq.js?v=2" defer></script>
 </head>
 <body>
-<main class="posts-wrap">
+<main class="posts-wrap quiz-page">
 <header class="posts-header"><a href="./">← Jobs Info With AKS</a><time data-ist></time><button type="button" data-speed-test>Check internet speed</button><span data-speed-output role="status"></span></header>
-<h1>Daily MCQ Practice</h1>
-<p>Choose a subject for 50 practice questions with solutions. A fresh set appears each day at midnight IST.</p>
+<section class="quiz-hero" aria-labelledby="quiz-title">
+<div><p class="quiz-kicker">COMPETITIVE EXAM PRACTICE</p><h1 id="quiz-title">Daily MCQ Practice</h1>
+<p lang="hi">प्रतियोगी परीक्षाओं की दैनिक तैयारी</p><p>50 questions per subject · English + हिन्दी · New set at midnight IST</p></div>
+<img src="daily-mcq-study.jpg" width="960" height="640" alt="A student practising exam questions at a study desk">
+</section>
 <div class="post-panel quiz-toolbar">
-<label for="quiz-subject">Subject</label>
+<label for="quiz-subject">Choose subject / <span lang="hi">विषय चुनें</span></label>
 <select id="quiz-subject">
-<option value="reasoning">Reasoning</option>
-<option value="quant">Quantitative Aptitude</option>
-<option value="computer">Computer Fundamentals</option>
-<option value="electrical">Electrical Technical</option>
-<option value="english">English Grammar</option>
+<option value="reasoning">Reasoning · तर्कशक्ति</option>
+<option value="quant">Quantitative Aptitude · गणित</option>
+<option value="computer">Computer Fundamentals · कंप्यूटर</option>
+<option value="electrical">Electrical Technical · विद्युत</option>
+<option value="english">English Grammar · अंग्रेज़ी व्याकरण</option>
 </select>
-<p id="quiz-score" role="status"></p>
+<p id="quiz-score" role="status"></p><progress id="quiz-meter" max="50" value="0" aria-label="Questions reviewed"></progress>
 </div>
 <section id="quiz-content" class="post-panel" aria-labelledby="quiz-question">
 <p id="quiz-progress"></p>
-<h2 id="quiz-question" tabindex="-1"></h2>
+<h2 id="quiz-question" tabindex="-1"></h2><p id="quiz-question-hi" lang="hi"></p>
 <div id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
-<p id="quiz-solution" aria-live="polite"></p>
-<div class="quiz-nav"><button id="quiz-previous" type="button">Previous</button><button id="quiz-reveal" type="button">Show solution</button><button id="quiz-next" type="button">Next question</button></div>
+<div class="quiz-explanation" id="quiz-explanation" aria-live="polite" hidden><h3>Solution <span lang="hi">/ समाधान</span></h3><p id="quiz-solution"></p><p id="quiz-solution-hi" lang="hi"></p></div>
+<div class="quiz-nav"><button id="quiz-previous" type="button">Previous / पिछला</button><button id="quiz-reveal" type="button">Show solution / समाधान देखें</button><button id="quiz-next" type="button">Next / अगला</button></div>
 </section>
 <footer><a href="https://www.youtube.com/@JOBSINFOWITHAKS">Jobs Info With AKS on YouTube</a></footer>
 </main>

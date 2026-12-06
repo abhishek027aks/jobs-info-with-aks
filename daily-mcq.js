@@ -10,7 +10,7 @@ let day = dateFormat.format();
 let questions, answers, position;
 
 function key() {
-  return "aks-quiz-v1:" + day + ":" + subject.value;
+  return "aks-quiz-v2:" + day + ":" + subject.value;
 }
 
 function save() {
@@ -28,10 +28,12 @@ function render(focus = false) {
   get("quiz-progress").textContent = "Question " + (position + 1) + " of 50 · " + day + " IST";
   get("quiz-score").textContent = Object.keys(answers).length + " of 50 reviewed · " + correct + " correct";
   heading.textContent = item.statement;
+  get("quiz-question-hi").textContent = item.hindi;
+  get("quiz-meter").value = Object.keys(answers).length;
   get("quiz-options").replaceChildren(...item.options.map(option => {
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = option;
+    button.textContent = "ABCD"[item.options.indexOf(option)] + ". " + option;
     button.disabled = choice !== undefined;
     if (button.disabled && option === item.answer) button.className = "correct";
     if (button.disabled && option === choice && option !== item.answer) button.className = "incorrect";
@@ -40,6 +42,9 @@ function render(focus = false) {
   }));
   get("quiz-solution").textContent = choice === undefined ? "" :
     (choice === item.answer ? "Correct. " : "") + "Answer: " + item.answer + ". " + item.solution;
+  get("quiz-explanation").hidden = choice === undefined;
+  get("quiz-solution-hi").textContent = choice === undefined ? "" :
+    (choice === item.answer ? "सही। " : "") + "उत्तर: " + item.answer + "। " + item.solutionHindi;
   previous.disabled = position === 0;
   next.disabled = position === questions.length - 1;
   reveal.disabled = choice !== undefined;
