@@ -1,6 +1,10 @@
 "use strict";
 const get = id => document.getElementById(id);
 const subject = get("quiz-subject");
+const requestedSubject = new URLSearchParams(location.search).get("subject");
+if ([...subject.options].some(option => option.value === requestedSubject)) {
+  subject.value = requestedSubject;
+}
 const heading = get("quiz-question");
 const next = get("quiz-next");
 const previous = get("quiz-previous");
