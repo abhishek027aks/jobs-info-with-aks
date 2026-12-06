@@ -50,3 +50,6 @@
 .resume-checklist-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 8px; margin-top: 12px; }
 .resume-checklist-items label { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
 .resume-checklist-items input[type=checkbox] { width: 18px; height: 18px; flex: 0 0 auto; accent-color: #1757be; }
+.resume-visual { margin: 16px 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.resume-visual img { display: block; width: 100%; height: auto; }
+.resume-visual figcaption { padding: 10px 14px; font-size: .94rem; }
