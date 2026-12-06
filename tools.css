@@ -53,3 +53,9 @@
 .resume-visual { margin: 16px 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
 .resume-visual img { display: block; width: 100%; height: auto; }
 .resume-visual figcaption { padding: 10px 14px; font-size: .94rem; }
+.resume-heading { margin-bottom: 14px; }
+.resume-preview[data-design=professional] .resume-heading { padding-bottom: .6em; border-bottom: 3px solid #234775; }
+.resume-preview[data-design=modern] .resume-heading { border-left: 5px solid #16646c; padding-left: 14px; }
+.resume-preview[data-design=minimalist] h3 { border: 0; font-weight: 650; }
+.resume-preview[data-design=creative] .resume-heading { padding: 12px; border: 2px solid #783c82; }
+.resume-preview[data-design=creative] h3 { color: #6b2d73; border-color: #b47aba; }

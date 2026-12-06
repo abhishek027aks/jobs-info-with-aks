@@ -6,8 +6,8 @@
 <meta name="description" content="Resize job application photos and signatures, convert file sizes, and create a printable resume.">
 <title>Application Tools | Jobs Info With AKS</title>
 <link rel="stylesheet" href="style.css?v=11">
-<link rel="stylesheet" href="tools.css?v=5">
-<script src="application-tools.js?v=4" defer></script><script src="resume-checklist.js" defer></script>
+<link rel="stylesheet" href="tools.css?v=6">
+<script src="application-tools.js?v=5" defer></script><script src="resume-checklist.js" defer></script>
 <script src="clock.js?v=3" defer></script><script src="document-tools.js" defer></script>
 <link rel="canonical" href="https://abhishek027aks.github.io/jobs-info-with-aks/tools.html">
 <meta property="og:site_name" content="Jobs Info With AKS">
@@ -113,7 +113,30 @@
 <p>Enter your details and check the live preview. Print the current draft or choose <strong>Save as PDF</strong> in the print dialog.</p>
 <div class="tool-layout">
 <form id="resume-form" class="tool-panel">
-<fieldset><legend>1. Contact details</legend><div class="tool-fields">
+<fieldset><legend>1. Choose your template</legend>
+<div class="tool-fields">
+<label>Template<select name="template">
+<optgroup label="Resume formats">
+<option value="ats">ATS-Friendly</option><option value="chronological">Reverse Chronological</option><option value="functional">Functional</option><option value="hybrid">Combination / Hybrid</option><option value="targeted">Targeted</option>
+</optgroup>
+<optgroup label="Experience">
+<option value="fresher">Fresher</option><option value="student">Student</option><option value="internship">Internship</option><option value="experienced">Experienced</option><option value="executive">Executive</option>
+</optgroup>
+<optgroup label="Industry">
+<option value="software">IT / Software</option><option value="engineering">Engineering</option><option value="banking">Banking &amp; Finance</option><option value="teaching">Teaching</option><option value="medical">Medical</option>
+</optgroup>
+<optgroup label="Career situations">
+<option value="change">Career Change</option><option value="gap">Career Gap</option><option value="return">Return-to-Work</option><option value="freelancer">Freelancer</option><option value="parttime">Part-Time</option><option value="campus">Campus Placement</option>
+</optgroup>
+<optgroup label="Other professional documents">
+<option value="cv">Academic CV</option><option value="biodata">Biodata</option><option value="letter">Cover Letter</option><option value="portfolio">Portfolio Profile</option><option value="web">Digital / Web Resume</option><option value="video">Video Resume Script</option>
+</optgroup>
+</select></label>
+<label>Design<select name="design"><option value="basic">Basic · ATS</option><option value="professional">Professional</option><option value="modern">Modern</option><option value="minimalist">Minimalist</option><option value="creative">Creative</option></select></label>
+</div>
+<p id="resume-template-help" class="muted"></p>
+</fieldset>
+<fieldset><legend>2. Contact details</legend><div class="tool-fields">
 <label>Full name<input name="fullName" autocomplete="name" maxlength="100"></label>
 <label>Role or headline<input name="headline" maxlength="120"></label>
 <label>Email<input name="email" type="email" autocomplete="email" maxlength="120"></label>
@@ -121,17 +144,25 @@
 <label>City<input name="city" autocomplete="address-level2" maxlength="100"></label>
 <label>Portfolio or LinkedIn<input name="portfolio" maxlength="200"></label>
 </div></fieldset>
-<details class="tool-advanced"><summary>2. Add profile, experience or projects</summary><fieldset aria-label="Profile and experience">
+<details class="tool-advanced" id="resume-profile-fields"><summary>3. Add profile, experience or projects</summary><fieldset aria-label="Profile and experience">
 <label>Professional summary<textarea name="summary" rows="3" maxlength="2500"></textarea></label>
 <label>Experience or internships<textarea name="experience" rows="4" maxlength="5000" placeholder="Role, employer, dates and achievements"></textarea></label>
 <label>Projects<textarea name="projects" rows="3" maxlength="4000"></textarea></label>
 </fieldset>
-</details><fieldset><legend>3. Education and skills</legend>
+</details><fieldset id="resume-education-fields"><legend>4. Education and skills</legend>
 <label>Education<textarea name="education" rows="3" maxlength="4000" placeholder="Qualification, institution and year"></textarea></label>
 <label>Skills<textarea name="skills" rows="2" maxlength="2000"></textarea></label>
 <label>Certifications or achievements<textarea name="certificates" rows="3" maxlength="3000"></textarea></label>
 </fieldset>
-<div class="tool-actions"><button class="primary" id="print-resume" type="button" disabled>Print / Save PDF</button><button class="outline" id="download-resume" type="button" disabled>Download text</button><button class="outline" type="reset">Clear form</button></div>
+<fieldset id="resume-letter-fields" hidden><legend>Cover letter details</legend>
+<label>Employer<input name="employer" maxlength="150"></label>
+<label>Recipient<input name="recipient" maxlength="150" placeholder="Hiring Manager"></label>
+<label>Letter body<textarea name="letterBody" rows="7" maxlength="7000"></textarea></label>
+</fieldset>
+<fieldset id="resume-extra-fields" hidden><legend id="resume-extra-title">Additional information</legend>
+<label><span id="resume-extra-label"></span><textarea name="extra" rows="4" maxlength="4000"></textarea></label>
+</fieldset>
+<div class="tool-actions"><button class="primary" id="print-resume" type="button" disabled>Print / Save PDF</button><button class="outline" id="download-resume" type="button" disabled>Download text</button><button class="outline" id="download-resume-html" type="button" disabled>Download HTML</button><button class="outline" type="reset">Clear form</button></div>
 </form>
 <div class="tool-panel preview-panel">
 <h3>Live preview</h3>

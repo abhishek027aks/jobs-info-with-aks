@@ -345,57 +345,149 @@ const resumeForm = byId("resume-form");
 const resumePrint = byId("resume-print");
 const printResume = byId("print-resume");
 const downloadResume = byId("download-resume");
-const resumeSections = [
-  ["summary", "Professional summary"],
-  ["experience", "Experience"],
-  ["projects", "Projects"],
-  ["education", "Education"],
-  ["skills", "Skills"],
-  ["certificates", "Certifications and achievements"]
-];
+const downloadResumeHtml = byId("download-resume-html");
+const resumeSectionNames = {
+  summary: "Professional summary", experience: "Experience", projects: "Projects",
+  education: "Education", skills: "Skills", certificates: "Certifications and achievements"
+};
+const experienceFirst = ["summary", "experience", "skills", "education", "projects", "certificates"];
+const skillsFirst = ["summary", "skills", "projects", "experience", "education", "certificates"];
+const educationFirst = ["summary", "education", "skills", "projects", "experience", "certificates"];
+
+const resumeTemplates = {
+  ats: { order: experienceFirst, help: "Use clear headings and keywords you can demonstrate." },
+  chronological: { order: experienceFirst, help: "Enter your most recent role first, followed by earlier roles." },
+  functional: { order: skillsFirst, titles: { skills: "Key competencies" }, help: "Group your strongest skills and support them with examples." },
+  hybrid: { order: ["summary", "skills", "experience", "projects", "education", "certificates"], help: "Show your strongest skills before your employment history." },
+  targeted: { order: skillsFirst, help: "Use the headline for the exact job title and prioritise relevant achievements." },
+  fresher: { order: educationFirst, titles: { experience: "Internships and practical experience" }, help: "Lead with education, relevant skills and projects." },
+  student: { order: educationFirst, titles: { certificates: "Activities and achievements" }, help: "Include relevant coursework, clubs and projects." },
+  internship: { order: educationFirst, titles: { projects: "Academic and personal projects" }, help: "Describe your coursework and what you built or contributed." },
+  experienced: { order: experienceFirst, help: "Quantify results where you can and list recent experience first." },
+  executive: { order: experienceFirst, titles: { summary: "Executive profile", experience: "Leadership and results" }, help: "Show your scope of responsibility, strategic decisions and outcomes." },
+  software: { order: skillsFirst, titles: { skills: "Technical skills", projects: "Software projects" }, help: "Show the stack, your contribution and a portfolio or GitHub link." },
+  engineering: { order: skillsFirst, titles: { skills: "Engineering skills and tools", projects: "Engineering projects" }, help: "Include disciplines, tools, standards and practical outcomes relevant to the role." },
+  banking: { order: experienceFirst, titles: { skills: "Banking and finance skills" }, help: "Include relevant analysis, controls, operations or client outcomes." },
+  teaching: { order: educationFirst, titles: { experience: "Teaching experience", certificates: "Teaching credentials" }, help: "List subjects, levels taught and qualifications." },
+  medical: { order: ["summary", "education", "certificates", "experience", "skills", "projects"], titles: { certificates: "Registrations and certifications", experience: "Clinical experience" }, help: "Include relevant registration and clinical training, without patient details." },
+  change: { order: skillsFirst, titles: { skills: "Transferable skills" }, help: "Connect your previous achievements to the new role." },
+  gap: { order: skillsFirst, extra: "Career break note (optional)", help: "Add a short career break note only if you want to explain the gap." },
+  return: { order: skillsFirst, extra: "Career break and readiness (optional)", help: "Highlight recent learning and the skills you bring back to work." },
+  freelancer: { order: skillsFirst, titles: { projects: "Selected client work", experience: "Freelance experience" }, help: "Show your role, deliverables and outcomes for selected engagements." },
+  parttime: { order: skillsFirst, extra: "Availability", help: "Keep relevant experience concise and note your availability." },
+  campus: { order: educationFirst, titles: { projects: "Academic projects", certificates: "Campus activities and achievements" }, help: "Include academic projects, campus activities and internships." },
+  cv: { order: educationFirst, titles: { projects: "Research and projects" }, extra: "Publications and academic contributions", help: "Use the additional field for publications, conferences or research contributions." },
+  biodata: { order: educationFirst, extra: "Required biodata fields", help: "Add only the personal details specifically required by the employer’s form." },
+  letter: { help: "Add the employer, recipient and letter body in the Cover letter details fields." },
+  portfolio: { order: ["summary", "projects", "skills", "experience", "education", "certificates"], titles: { projects: "Selected work" }, help: "List your work samples, what you did, results and a portfolio link." },
+  web: { order: skillsFirst, help: "Download HTML to share a standalone web resume with your selected design." },
+  video: { order: ["summary", "skills", "experience", "projects", "education", "certificates"], titles: { summary: "Opening introduction", projects: "Work example to describe" }, extra: "Closing lines", help: "Write a short spoken script. Use it to record your introduction separately." }
+};
+
+const resumeExtras = new Map();
+let previousResumeType = "";
 
 function updateResume() {
+  const selectedType = resumeForm.elements.template.value;
+  const extraField = resumeForm.elements.extra;
+  if (selectedType !== previousResumeType) {
+    resumeExtras.set(previousResumeType, extraField.value);
+    extraField.value = resumeExtras.get(selectedType) || "";
+    previousResumeType = selectedType;
+  }
   const data = new FormData(resumeForm);
   const value = key => String(data.get(key) ?? "").trim();
+  const template = resumeTemplates[value("template")] || resumeTemplates.ats;
+  const design = value("design");
   const contact = ["email", "phone", "city", "portfolio"].map(value).filter(Boolean).join(" · ");
   const lines = [];
+  resumePrint.dataset.design = design;
   resumePrint.replaceChildren();
+  byId("resume-template-help").textContent = template.help;
+  byId("resume-letter-fields").hidden = Boolean(template.order);
+  byId("resume-profile-fields").hidden = !template.order;
+  byId("resume-education-fields").hidden = !template.order;
+  byId("resume-extra-fields").hidden = !template.extra;
+  byId("resume-extra-title").textContent = template.extra || "Additional information";
+  byId("resume-extra-label").textContent = template.extra || "";
 
-  function add(tag, text) {
+  function add(parent, tag, text) {
     if (!text) return;
     const node = document.createElement(tag);
     node.textContent = text;
-    resumePrint.append(node);
+    parent.append(node);
     lines.push(text);
   }
 
-  add("h2", value("fullName"));
-  add("p", value("headline"));
-  add("p", contact);
-  resumeSections.forEach(([key, title]) => {
-    if (!value(key)) return;
-    add("h3", title);
-    add("p", value(key));
-  });
+  const header = document.createElement("div");
+  header.className = "resume-heading";
+  resumePrint.append(header);
+  add(header, "h2", value("fullName"));
+  add(header, "p", value("headline"));
+  add(header, "p", contact);
+
+  if (template.order) {
+    for (const key of template.order) {
+      const text = value(key);
+      if (!text) continue;
+      add(resumePrint, "h3", template.titles?.[key] || resumeSectionNames[key]);
+      add(resumePrint, "p", text);
+    }
+    if (template.extra && value("extra")) {
+      add(resumePrint, "h3", template.extra);
+      add(resumePrint, "p", value("extra"));
+    }
+  } else {
+    add(resumePrint, "p", value("employer"));
+    if (value("letterBody")) {
+      add(resumePrint, "p", "Dear " + (value("recipient") || "Hiring Manager") + ",");
+      add(resumePrint, "p", value("letterBody"));
+      if (value("fullName")) add(resumePrint, "p", "Sincerely,\n" + value("fullName"));
+    }
+  }
 
   const empty = lines.length === 0;
   resumePrint.hidden = empty;
   byId("resume-empty").hidden = !empty;
   printResume.disabled = empty;
   downloadResume.disabled = empty;
+  downloadResumeHtml.disabled = empty;
   return lines.join("\n\n");
 }
-
 resumeForm.addEventListener("input", updateResume);
-resumeForm.addEventListener("reset", () => setTimeout(updateResume, 0));
+resumeForm.addEventListener("reset", () => {
+  resumeExtras.clear();
+  previousResumeType = "";
+  setTimeout(updateResume, 0);
+});
 printResume.addEventListener("click", () => printPreview("resume"));
-downloadResume.addEventListener("click", () => {
-  const url = URL.createObjectURL(new Blob([updateResume()], { type: "text/plain;charset=utf-8" }));
+const resumeDocumentStyles = `
+.resume-preview { max-width: 800px; margin: auto; padding: 24px; color: #162237; font: 16px/1.5 Arial, sans-serif; overflow-wrap: anywhere; }
+.resume-preview p { white-space: pre-wrap; margin: .4em 0; }
+.resume-preview h2 { margin: 0; font-size: 1.85rem; }
+.resume-preview h3 { font-size: 1.05rem; margin: 1em 0 .35em; break-after: avoid; }
+.resume-preview[data-design=professional] .resume-heading { padding-bottom: .6em; border-bottom: 3px solid #234775; }
+.resume-preview[data-design=modern] .resume-heading { border-left: 5px solid #16646c; padding-left: 14px; }
+.resume-preview[data-design=minimalist] h3 { border: 0; font-weight: 650; }
+.resume-preview[data-design=creative] .resume-heading { padding: 12px; border: 2px solid #783c82; }
+.resume-preview[data-design=creative] h3 { color: #6b2d73; border-color: #b47aba; }
+`;
+function saveResumeFile(content, type, extension) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = "aks-resume.txt";
+  link.download = "aks-" + resumeForm.elements.template.value + "." + extension;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+downloadResume.addEventListener("click", () => saveResumeFile(updateResume(), "text/plain;charset=utf-8", "txt"));
+downloadResumeHtml.addEventListener("click", () => {
+  updateResume();
+  const wrapper = resumePrint.cloneNode(true);
+  wrapper.removeAttribute("id");
+  const html = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Professional profile</title><style>' +
+    resumeDocumentStyles + '</style><body>' + wrapper.outerHTML + '</body></html>';
+  saveResumeFile(html, "text/html;charset=utf-8", "html");
 });
 updateResume();
 
