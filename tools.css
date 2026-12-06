@@ -39,3 +39,14 @@
 .pdf-row .tool-actions{margin:0}
 #ocr-form label+label{margin-top:10px}
 @media(max-width:550px){.pdf-row{grid-template-columns:1fr}}
+.resume-guide .tool-advanced { padding: 12px 15px; border: 1px solid var(--line); }
+.resume-guide .tool-advanced p { line-height: 1.65; }
+.resume-table { overflow-x: auto; }
+.resume-table table { border-collapse: collapse; width: 100%; min-width: 320px; font-size: .94rem; }
+.resume-table th, .resume-table td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.resume-table thead { background: #e8effa; }
+.resume-checklist { margin-top: 18px; scroll-margin-top: 18px; }
+.resume-checklist progress { width: min(75%, 360px); accent-color: #1757be; vertical-align: middle; }
+.resume-checklist-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 8px; margin-top: 12px; }
+.resume-checklist-items label { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.resume-checklist-items input[type=checkbox] { width: 18px; height: 18px; flex: 0 0 auto; accent-color: #1757be; }
