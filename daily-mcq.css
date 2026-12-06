@@ -1,0 +1,8 @@
+.quiz-toolbar label { margin-bottom: 6px; }
+#quiz-options { display: grid; gap: 6px; }
+#quiz-options button { text-align: left; margin: 0; background: #eef4ff; color: #15356d; border: 1px solid #aebed8; }
+#quiz-options button:disabled { opacity: 1; cursor: default; }
+#quiz-options .correct { background: #e2f8e9; border-color: #258444; color: #124c24; }
+#quiz-options .incorrect { background: #fff0ef; border-color: #b8342b; color: #76201a; }
+.quiz-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.quiz-nav button:disabled { cursor: default; }
