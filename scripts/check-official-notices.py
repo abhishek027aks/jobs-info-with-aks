@@ -148,7 +148,8 @@ def main():
     seen = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     feed = json.loads(FEED.read_text(encoding="utf-8"))
     additions = []
-    today = datetime.now(timezone(timedelta(hours=5, minutes=30))).date().isoformat()
+    checked_at = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    today = checked_at.date().isoformat()
     failures = []
     for source in SOURCES:
         try:
@@ -157,7 +158,7 @@ def main():
                 raise ValueError("No notices found. The source format may have changed.")
             previous = set(seen.get(source, []))
             if source in seen or source == SBI:
-                additions.extend(entry for url, entry in entries.items()
+                additions.extend({**entry, "detectedAt": checked_at.isoformat(timespec="seconds")} for url, entry in entries.items()
                                  if url not in previous and entry.get("deadline", today) >= today)
             seen[source] = sorted(previous | entries.keys())
             print(f"Checked {source}: {len(entries)} official documents")

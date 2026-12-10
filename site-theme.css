@@ -1,0 +1,24 @@
+@font-face {
+  font-family:"Noto Sans Devanagari";
+  font-style:normal;
+  font-weight:400 800;
+  font-display:swap;
+  src:url("fonts/noto-sans-devanagari.woff2") format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF4,U+1CF7-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B0A;
+}
+:root { --brand:#102449; --gold:#f1c56c; --surface:#fff; --surface-alt:#edf2f9; --link:#173d79; }
+body { font-family:"Noto Sans Devanagari",system-ui,sans-serif; font-size:16px; }
+.site-theme-toggle { font-size:.9rem; min-height:44px; }
+[data-theme=dark] { color-scheme:dark; --navy:#f2f6ff; --muted:#c6d3e8; --paper:#0d1728; --line:#3e506c; --surface:#17253c; --surface-alt:#203452; --link:#bfd6ff; }
+[data-theme=dark] :is(.desk-header,.desk-box,.guide-card,.tool-panel,.post-panel,.form-action-bar,.resume-gallery,.search,article,dialog,input,select,textarea,.outline,.chip,.tool-advanced,.resume-template-card,.desk-tools a,.category-grid a) { background:var(--surface); color:var(--navy); border-color:var(--line); }
+[data-theme=dark] :is(.guide-facts div,.recruitment-facts div,.resume-table thead,.bubble,.quiz-explanation,#quiz-options button) { background:var(--surface-alt); color:var(--navy); }
+[data-theme=dark] :is(details summary,.plain,.kicker,.brand,.desk-list strong,#quiz-progress,#quiz-question-hi,.form-action-bar span,.desk-box-head a) { color:var(--navy); }
+[data-theme=dark] a:not(.primary):not(.site-youtube) { color:var(--link); }
+[data-theme=dark] :is(.site-status,.site-status-clock) { background:var(--surface); color:var(--navy); border-color:var(--line); }
+[data-theme=dark] #quiz-options .correct { background:#124b38; color:#e5fff1; }
+[data-theme=dark] #quiz-options .incorrect { background:#672938; color:#fff0f2; }
+[data-theme=dark] .resume-preview, [data-theme=dark] .resume-sheet { color:#162237; background:white; color-scheme:light; }
+[data-theme=dark] .resume-preview h3 { color:inherit; }
+[data-theme=dark] .primary { background:#2856bd;color:white; }
+@media print { [data-theme=dark] body { color:#111; background:#fff; } }
+:lang(hi) { font-family:"Noto Sans Devanagari",system-ui,sans-serif; }

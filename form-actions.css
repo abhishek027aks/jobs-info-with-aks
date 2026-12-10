@@ -2,3 +2,6 @@
 .form-action-bar .primary,.form-action-bar .outline { min-height:44px; padding:6px 10px; }
 .form-action-bar span { font-size:.9rem; color:#324666; }
 @media print { .form-action-bar { display:none; } }
+.form-action-bar { position:fixed; top:auto; bottom:0; left:50%; transform:translateX(-50%); width:min(100%,920px); margin:0; justify-content:center; padding-bottom:max(7px,env(safe-area-inset-bottom)); }
+body:has(.form-action-bar) { padding-bottom:108px; }
+@media print { body:has(.form-action-bar) { padding-bottom:0; } }
