@@ -365,11 +365,6 @@ const resumeTemplates = {
   internship: { order: educationFirst, titles: { projects: "Academic and personal projects" }, help: "Describe your coursework and what you built or contributed." },
   experienced: { order: experienceFirst, help: "Quantify results where you can and list recent experience first." },
   executive: { order: experienceFirst, titles: { summary: "Executive profile", experience: "Leadership and results" }, help: "Show your scope of responsibility, strategic decisions and outcomes." },
-  basic: { order: experienceFirst, help: "Use a clean single-column layout with standard headings." },
-  professional: { order: experienceFirst, help: "Use a corporate header with an emphasis on work experience." },
-  modern: { order: skillsFirst, help: "Use a coloured header and compact two-column sections." },
-  minimalist: { order: experienceFirst, help: "Use an understated single column with clear spacing." },
-  creative: { order: ["summary", "projects", "skills", "experience", "education", "certificates"], help: "Use a visual accent, highlight projects and include a portfolio link." },
   software: { order: skillsFirst, titles: { skills: "Technical skills", projects: "Software projects" }, help: "Show the stack, your contribution and a portfolio or GitHub link." },
   engineering: { order: skillsFirst, titles: { skills: "Engineering skills and tools", projects: "Engineering projects" }, help: "Include disciplines, tools, standards and practical outcomes relevant to the role." },
   banking: { order: experienceFirst, titles: { skills: "Banking and finance skills" }, help: "Include relevant analysis, controls, operations or client outcomes." },
@@ -395,7 +390,6 @@ const templateDesigns = {
   experienced: "professional", executive: "executive", software: "modern", engineering: "professional",
   banking: "executive", teaching: "academic", medical: "academic", change: "modern",
   gap: "minimalist", return: "professional", freelancer: "creative", parttime: "basic",
-  basic: "basic", professional: "professional", modern: "modern", minimalist: "minimalist", creative: "creative",
   campus: "modern", cv: "academic", biodata: "basic", letter: "letter",
   portfolio: "creative", web: "modern", video: "minimalist"
 };
@@ -423,57 +417,6 @@ customSections.addEventListener("click", event => {
   }
   updateResume();
 });
-const galleryGroup = byId("resume-template-group");
-const templateCards = byId("resume-template-cards");
-const templateSelect = resumeForm.elements.template;
-const templateGroups = [...templateSelect.querySelectorAll("optgroup")];
-templateGroups.forEach((group, index) => galleryGroup.add(new Option(group.label, String(index))));
-
-function drawTemplateCards() {
-  const group = templateGroups[Number(galleryGroup.value)];
-  templateCards.replaceChildren(...[...group.children].map(option => {
-    const type = option.value;
-    const template = resumeTemplates[type];
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "resume-template-card";
-    card.dataset.resumeType = type;
-    card.setAttribute("aria-pressed", String(templateSelect.value === type));
-    const sample = document.createElement("span");
-    sample.className = "resume-sheet";
-    sample.dataset.design = templateDesigns[type];
-    sample.setAttribute("aria-hidden", "true");
-    const caption = document.createElement("span");
-    caption.className = "resume-sheet-top";
-    sample.append(caption);
-    const fields = template.order ? template.order.slice(0, 3).map(key => template.titles?.[key] || resumeSectionNames[key]) : ["Employer", "Letter body", "Signature"];
-    for (const field of fields) {
-      const row = document.createElement("span");
-      row.textContent = field;
-      sample.append(row);
-    }
-    const name = document.createElement("strong");
-    name.textContent = option.label;
-    card.append(sample, name);
-    return card;
-  }));
-}
-
-galleryGroup.addEventListener("change", drawTemplateCards);
-templateCards.addEventListener("click", event => {
-  const card = event.target.closest("[data-resume-type]");
-  if (!card) return;
-  templateSelect.value = card.dataset.resumeType;
-  resumeForm.elements.design.value = "auto";
-  updateResume();
-  templateSelect.focus();
-});
-templateSelect.addEventListener("change", () => {
-  galleryGroup.value = String(templateGroups.indexOf(templateSelect.selectedOptions[0].parentElement));
-  drawTemplateCards();
-});
-drawTemplateCards();
-
 const resumeExtras = new Map();
 let previousResumeType = "";
 
@@ -491,9 +434,6 @@ function updateResume() {
   const design = value("design") === "auto" ? templateDesigns[selectedType] || "basic" : value("design");
   const contact = ["email", "phone", "city", "portfolio"].map(value).filter(Boolean).join(" · ");
   const lines = [];
-  for (const card of templateCards.children) {
-    card.setAttribute("aria-pressed", String(card.dataset.resumeType === selectedType));
-  }
   resumePrint.dataset.design = design;
   resumePrint.replaceChildren();
   byId("resume-template-help").textContent = template.help;
@@ -512,14 +452,6 @@ function updateResume() {
     lines.push(text);
   }
 
-  function addSection(title, text) {
-    const section = document.createElement("div");
-    section.className = "resume-part";
-    resumePrint.append(section);
-    add(section, "h3", title);
-    add(section, "p", text);
-  }
-
   const header = document.createElement("div");
   header.className = "resume-heading";
   resumePrint.append(header);
@@ -531,10 +463,12 @@ function updateResume() {
     for (const key of template.order) {
       const text = value(key);
       if (!text) continue;
-      addSection(template.titles?.[key] || resumeSectionNames[key], text);
+      add(resumePrint, "h3", template.titles?.[key] || resumeSectionNames[key]);
+      add(resumePrint, "p", text);
     }
     if (template.extra && value("extra")) {
-      addSection(template.extra, value("extra"));
+      add(resumePrint, "h3", template.extra);
+      add(resumePrint, "p", value("extra"));
     }
   } else {
     add(resumePrint, "p", value("employer"));
@@ -548,7 +482,8 @@ function updateResume() {
   for (const row of customSections.children) {
     const body = row.querySelector(".resume-custom-body").value.trim();
     if (!body) continue;
-    addSection(row.querySelector(".resume-custom-title").value.trim() || "Additional information", body);
+    add(resumePrint, "h3", row.querySelector(".resume-custom-title").value.trim() || "Additional information");
+    add(resumePrint, "p", body);
   }
 
   const empty = lines.length === 0;
@@ -564,7 +499,7 @@ resumeForm.addEventListener("reset", () => {
   resumeExtras.clear();
   customSections.replaceChildren();
   previousResumeType = "";
-  setTimeout(() => { galleryGroup.value = "0"; drawTemplateCards(); updateResume(); }, 0);
+  setTimeout(updateResume, 0);
 });
 printResume.addEventListener("click", () => printPreview("resume"));
 const resumeDocumentStyles = `
@@ -582,12 +517,6 @@ const resumeDocumentStyles = `
 .resume-preview[data-design=academic] .resume-heading { text-align: center; border-bottom: 1px solid #626e7d; }
 .resume-preview[data-design=letter] h3 { border: 0; }
 .resume-preview[data-design=letter] > p { margin: 1em 0; }
-.resume-preview[data-design=modern], .resume-preview[data-design=creative] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 18px; }
-.resume-preview[data-design=modern] .resume-heading, .resume-preview[data-design=creative] .resume-heading { grid-column:1/-1; }
-.resume-preview[data-design=modern] .resume-heading { background:#153b60; color:white; border:0; padding:12px 16px; }
-.resume-preview[data-design=creative] .resume-heading { border:0; border-top:6px solid #cc8627; background:#fff4e6; color:#583707; }
-.resume-part { break-inside:avoid; }
-@media screen and (max-width:540px) { .resume-preview[data-design=modern], .resume-preview[data-design=creative] { grid-template-columns:1fr; } }
 `;
 function saveResumeFile(content, type, extension) {
   const url = URL.createObjectURL(new Blob([content], { type }));
