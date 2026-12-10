@@ -7,10 +7,10 @@ const savedKey = "aks-saved-job-cards";
 const formsFeed = "https://raw.githubusercontent.com/abhishek027aks/jobs-info-with-aks/main/official-notices.json";
 const initialForms = [
   {id:"up", title:"UP Police SI Recruitment 2026", organization:"Uttar Pradesh Police Recruitment and Promotion Board", initials:"UPP",
-   category:"Job", qualification:"Graduation", qualifications:["Graduate"], state:"Uttar Pradesh", vacancies:"1,668 posts", deadline:"2027-01-04",
+   category:"Job", sector:"Government", age:"21 to under 28 for Civil Police SI (standard)", pay:"Level 6 · ₹35,400–₹1,12,400", qualification:"Graduation", qualifications:["Graduate"], state:"Uttar Pradesh", vacancies:"1,668 posts", deadline:"2027-01-04",
    detail:"up-police-si-2026.html", apply:"https://apply.upprpb.in/", notice:"https://www.uppbpb.gov.in/FilesUploaded/Notice/1-%20Application%20Form%20Vigyapti%20Dated-04.12.20261e36f29e-6d40-44e1-afef-f0d3ddc6d69f.pdf", publishedAt:"2026-12-05", officialSource:true},
   {id:"ccl", title:"CCL Apprenticeship 2026–27", organization:"Central Coalfields Limited", initials:"CCL",
-   category:"Job", qualification:"By apprentice trade", qualifications:["10th","12th","ITI","Diploma","Graduate"], state:"Jharkhand", vacancies:"1,181 seats", deadline:"2026-12-22",
+   category:"Job", sector:"Government", stream:"Apprenticeship", age:"Varies by trade and scheme", pay:"₹8,200–₹12,300 monthly stipend", qualification:"By apprentice trade", qualifications:["10th","12th","ITI","Diploma","Graduate"], state:"Jharkhand", vacancies:"1,181 seats", deadline:"2026-12-22",
    detail:"ccl-apprenticeship.html", apply:"ccl-apprenticeship.html#apply", notice:"https://www.centralcoalfields.in/ccl/", publishedAt:"2026-12-06", officialSource:true}
 ];
 
@@ -105,7 +105,7 @@ async function getFormCatalog() {
     const upscRecruitment = item.organization === "UPSC" && /^Advertisement No\./i.test(item.title);
     const seededDate = /Notice_Constable_2026/i.test(address) || /crpd-sco-2026-27-(33|35)\/apply/i.test(address) ? "2026-12-10" : "";
     return [{...item, id:noticeId(address), category:sbi || policeRecruitment || upscRecruitment ? "Job" : "Notice",
-      officialSource:true, publishedAt:item.publishedAt || item.detectedAt || seededDate, notice:address, apply:sbi ? address : "", state:policeRecruitment ? "Uttar Pradesh" : ""}];
+      sector:sbi ? "Banking" : policeRecruitment || upscRecruitment ? "Government" : "", officialSource:true, publishedAt:item.publishedAt || item.detectedAt || seededDate, notice:address, apply:sbi ? address : "", state:policeRecruitment ? "Uttar Pradesh" : ""}];
   });
   return {items:[...initialForms,...publicPosts,...automatic], incomplete:results.some(result => result.status === "rejected")};
 }
@@ -142,6 +142,12 @@ function saveButton(entry) {
   return button;
 }
 
+function readableTitle(value) {
+  return /[A-Z]{10}/.test(value) && value === value.toUpperCase()
+    ? value.toLowerCase().replace(/^\w/, first => first.toUpperCase()).replace(/\bcrpd\//g,"CRPD/").replace(/\/sco\//g,"/SCO/")
+    : value;
+}
+
 function buildJobCard(entry) {
   const card = element("article","","job-card");
   const days = daysLeft(entry.deadline);
@@ -155,22 +161,36 @@ function buildJobCard(entry) {
     top.append(element("span",label,"job-status " + type));
   }
   top.append(saveButton(entry));
-  card.append(top, element("h3",entry.title),element("p",entry.organization,"job-organization"));
-  const facts = element("p","","job-facts");
-  for (const text of [entry.vacancies || "Vacancies: see notice", dateKey(entry.deadline) ? "Last date: " + formatDay(entry.deadline) : "Last date: see notice", entry.qualification || "Qualification: see notice"]) {
-    facts.append(element("span",text));
+  card.append(top, element("h3",readableTitle(entry.title)),element("p",entry.organization,"job-organization"));
+  const facts = element("dl","","job-facts");
+  for (const [label,text] of [
+    ["Vacancies",entry.vacancies],
+    ["Last date",formatDay(entry.deadline)],
+    ["Qualification",entry.qualification],
+    ["Age",entry.age],
+    ["Pay",entry.pay]
+  ]) {
+    if (!text && ["Age","Pay"].includes(label)) continue;
+    const cell = element("div");
+    cell.append(element("dt",label),element("dd",text || "See notice"));
+    facts.append(cell);
   }
   card.append(facts);
+  const stream = entry.stream || entry.sector;
+  if (stream) top.append(element("span",stream,"job-sector"));
   const badge = entry.officialSource && safeExternal(entry.notice)
     ? anchor("✓ Official source", safeExternal(entry.notice), "job-verified")
     : element("span",entry.category === "News" ? "Career update" : "Source details on next page","job-source-note");
-  card.append(badge);
+  const trust = element("div","","job-card-trust");
+  trust.append(badge);
+  if (entry.verifiedAt) trust.append(element("span","Verified " + formatDay(entry.verifiedAt),"job-verified-date"));
+  card.append(trust);
   const actions = element("div","","job-actions");
   const details = detailUrl(entry);
   const apply = applicationUrl(entry);
-  if (apply) actions.append(anchor("Apply",apply,"primary"));
+  if (apply) actions.append(anchor("Apply now ↗",apply,"primary"));
   else actions.append(element("span",days !== null && days < 0 ? "Closed" : "See notice","job-no-apply"));
-  actions.append(anchor("Details",details,"outline"));
+  actions.append(anchor("View details",details,"outline"));
   const share = anchor("↗","https://wa.me/?text=" + encodeURIComponent(entry.title + "\n" + details),"outline");
   share.setAttribute("aria-label","Share " + entry.title + " on WhatsApp");
   share.title = "Share on WhatsApp";
