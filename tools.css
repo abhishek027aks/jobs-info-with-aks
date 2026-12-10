@@ -59,3 +59,10 @@
 .resume-preview[data-design=minimalist] h3 { border: 0; font-weight: 650; }
 .resume-preview[data-design=creative] .resume-heading { padding: 12px; border: 2px solid #783c82; }
 .resume-preview[data-design=creative] h3 { color: #6b2d73; border-color: #b47aba; }
+.resume-preview[data-design=executive] .resume-heading { border-block: 2px solid #9b793e; padding: 10px 0; }
+.resume-preview[data-design=academic] { font-family: Georgia, serif; }
+.resume-preview[data-design=academic] .resume-heading { text-align: center; border-bottom: 1px solid #626e7d; }
+.resume-preview[data-design=letter] h3 { border: 0; }
+.resume-preview[data-design=letter] > p { margin: 1em 0; }
+.resume-custom-row { padding: 10px; margin-block: 10px; border: 1px solid var(--line); border-radius: 9px; }
+.resume-custom-row label + label { margin-top: 8px; }

@@ -1,18 +1,26 @@
 """Track new PDF notices on selected official Indian jobs and exam sources."""
 import json
+import re
+import subprocess
+from datetime import datetime, timedelta, timezone
 from xml.etree import ElementTree
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 HOST = "vidhansabha.bihar.gov.in"
+UP_POLICE = "https://www.uppbpb.gov.in/Home/Notice"
+SBI = "https://sbi.bank.in/web/careers/current-openings"
 SOURCES = (
     f"https://{HOST}/Recruitment%20Advertisment.html",
     f"https://{HOST}/Recruitment%20Notice.html",
     "https://nta.ac.in/NoticeBoardArchive",
     "https://www.upsc.gov.in/active-examinations/",
     "https://www.upsc.gov.in/rss-feed",
+    UP_POLICE,
+    SBI,
 )
 FEED = Path("official-notices.json")
 STATE = Path("scripts/official-notices-seen.json")
@@ -63,13 +71,43 @@ class Notices(HTMLParser):
                 organization = "National Testing Agency"
             if source_host == "www.upsc.gov.in" and path.startswith("/active-examinations/") and path != "/active-examinations/":
                 organization = "UPSC"
+            if self.source == UP_POLICE and path.startswith("/FilesUploaded/Notice/") and path.lower().endswith(".pdf"):
+                organization = "UP Police Recruitment and Promotion Board"
+                title = title.removesuffix("[ Notice Board ]").strip()
             if organization:
                 address = f"https://{source_host}{quote(path)}"
                 self.entries[address] = {"title": title, "url": address, "organization": organization}
         self.href = None
 
 
+def parse_sbi(html):
+    entries = {}
+    for card in re.split(r'<div class="card">', html)[1:]:
+        reference = re.search(r'data-articleid="(CRPD/[^"]+)"', card)
+        heading = re.search(r'<p>([^<>]+)', card)
+        deadline = re.search(r'LAST DATE TO APPLY\s*:?\s*(\d{2}[-./]\d{2}[-./]\d{4})', card, re.I)
+        if not (reference and heading and deadline):
+            continue
+        closing = re.sub(r'[-./]', '-', deadline.group(1))
+        try:
+            closing = datetime.strptime(closing, "%d-%m-%Y").date().isoformat()
+        except ValueError:
+            continue
+        for link in re.finditer(r'<a\b[^>]*\bhref="([^"]+)"[^>]*>', card, re.I):
+            address = urlsplit(unescape(link.group(1)))
+            if (address.scheme != "https" or address.netloc != "recruitment.sbi.bank.in"
+                    or not re.fullmatch(r"/[a-z0-9-]+/apply/?", address.path, re.I)):
+                continue
+            url = address._replace(query="", fragment="").geturl()
+            title = " ".join(unescape(heading.group(1)).split())
+            entries[url] = {"title": f"{title} · {reference.group(1)}", "url": url,
+                            "organization": "State Bank of India", "deadline": closing}
+            break
+    return entries
+
 def parse_entries(source, html):
+    if source == SBI:
+        return parse_sbi(html)
     if source.endswith("/rss-feed"):
         entries = {}
         for item in ElementTree.fromstring(html).findall("./channel/item"):
@@ -84,36 +122,55 @@ def parse_entries(source, html):
     return parser.entries
 
 
+def fetch_entries(source):
+    # curl follows the public careers page redirect and handles the site's TLS configuration.
+    if source == SBI:
+        result = subprocess.run(["curl", "--fail", "--silent", "--show-error", "--location",
+                                 "--proto", "=https", "--proto-redir", "=https",
+                                 "--max-time", "30", "--max-filesize", "10000000",
+                                 "--write-out", "\n%{url_effective}", source],
+                                check=True, capture_output=True)
+        html, final_url = result.stdout.rsplit(b"\n", 1)
+        if urlsplit(final_url.decode()).netloc != urlsplit(source).netloc:
+            raise ValueError("Unexpected source host")
+        return parse_entries(source, html.decode("utf-8", errors="replace"))
+
+    request = Request(source, headers={"User-Agent": "JobsInfoWithAKS-OfficialNotices/1.0"})
+    with urlopen(request, timeout=30) as response:
+        if urlsplit(response.url).netloc != urlsplit(source).netloc:
+            raise ValueError("Unexpected source host")
+        html = response.read(10_000_001)
+        if len(html) > 10_000_000:
+            raise ValueError("Source response too large")
+        return parse_entries(source, html.decode(response.headers.get_content_charset() or "utf-8", errors="replace"))
+
 def main():
     seen = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     feed = json.loads(FEED.read_text(encoding="utf-8"))
     additions = []
+    today = datetime.now(timezone(timedelta(hours=5, minutes=30))).date().isoformat()
     failures = []
     for source in SOURCES:
         try:
-            request = Request(source, headers={"User-Agent": "JobsInfoWithAKS-OfficialNotices/1.0"})
-            with urlopen(request, timeout=30) as response:
-                if urlsplit(response.url).netloc != urlsplit(source).netloc:
-                    raise ValueError("Unexpected source host")
-                html = response.read(10_000_001)
-                if len(html) > 10_000_000:
-                    raise ValueError("Source response too large")
-                entries = parse_entries(source, html.decode(response.headers.get_content_charset() or "utf-8", errors="replace"))
+            entries = fetch_entries(source)
             if not entries:
                 raise ValueError("No notices found. The source format may have changed.")
             previous = set(seen.get(source, []))
-            if source in seen:
-                additions.extend(entry for url, entry in entries.items() if url not in previous)
+            if source in seen or source == SBI:
+                additions.extend(entry for url, entry in entries.items()
+                                 if url not in previous and entry.get("deadline", today) >= today)
             seen[source] = sorted(previous | entries.keys())
             print(f"Checked {source}: {len(entries)} official documents")
-        except (OSError, ValueError, LookupError, ElementTree.ParseError) as error:
+        except (OSError, ValueError, LookupError, ElementTree.ParseError, subprocess.SubprocessError) as error:
             failures.append(source)
             print(f"Source check failed for {source}: {error}")
     if len(failures) == len(SOURCES):
         raise SystemExit("All sources unavailable. Keeping the previous feed.")
-    unique = {item["url"]: item for item in additions + feed}
+    unique = {item["url"]: item for item in feed}
+    unique.update((item["url"], item) for item in additions)
+    ordered = list(dict.fromkeys([item["url"] for item in additions + feed]))
     STATE.write_text(json.dumps(seen, indent=2) + "\n", encoding="utf-8")
-    FEED.write_text(json.dumps(list(unique.values())[:50], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    FEED.write_text(json.dumps([unique[url] for url in ordered[:50]], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Discovered {len(additions)} new source entries")
 
 

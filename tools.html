@@ -6,8 +6,8 @@
 <meta name="description" content="Resize job application photos and signatures, convert file sizes, and create a printable resume.">
 <title>Application Tools | Jobs Info With AKS</title>
 <link rel="stylesheet" href="style.css?v=11">
-<link rel="stylesheet" href="tools.css?v=6">
-<script src="application-tools.js?v=5" defer></script><script src="resume-checklist.js" defer></script>
+<link rel="stylesheet" href="tools.css?v=7">
+<script src="application-tools.js?v=6" defer></script><script src="resume-checklist.js" defer></script>
 <script src="clock.js?v=3" defer></script><script src="document-tools.js?v=2" defer></script>
 <link rel="canonical" href="https://abhishek027aks.github.io/jobs-info-with-aks/tools.html">
 <meta property="og:site_name" content="Jobs Info With AKS">
@@ -132,7 +132,7 @@
 <option value="cv">Academic CV</option><option value="biodata">Biodata</option><option value="letter">Cover Letter</option><option value="portfolio">Portfolio Profile</option><option value="web">Digital / Web Resume</option><option value="video">Video Resume Script</option>
 </optgroup>
 </select></label>
-<label>Design<select name="design"><option value="basic">Basic · ATS</option><option value="professional">Professional</option><option value="modern">Modern</option><option value="minimalist">Minimalist</option><option value="creative">Creative</option></select></label>
+<label>Design<select name="design"><option value="auto">Match selected template</option><option value="basic">Basic · ATS</option><option value="professional">Professional</option><option value="modern">Modern</option><option value="minimalist">Minimalist</option><option value="creative">Creative</option></select></label>
 </div>
 <p id="resume-template-help" class="muted"></p>
 </fieldset>
@@ -162,6 +162,16 @@
 <fieldset id="resume-extra-fields" hidden><legend id="resume-extra-title">Additional information</legend>
 <label><span id="resume-extra-label"></span><textarea name="extra" rows="4" maxlength="4000"></textarea></label>
 </fieldset>
+<fieldset><legend>Custom sections</legend>
+<p class="muted">Add any section you need, such as Languages, Awards, Licenses or Volunteer Work.</p>
+<div id="resume-custom-sections"></div>
+<button class="outline" id="resume-add-section" type="button">+ Add custom section</button>
+</fieldset>
+<template id="resume-section-template"><div class="resume-custom-row">
+<label>Section title<input class="resume-custom-title" maxlength="100" placeholder="e.g. Languages"></label>
+<label>Details<textarea class="resume-custom-body" rows="3" maxlength="4000"></textarea></label>
+<div class="tool-actions"><button class="outline" type="button" data-section-move="-1">Move up</button><button class="outline" type="button" data-section-move="1">Move down</button><button class="outline" type="button" data-section-remove>Remove section</button></div>
+</div></template>
 <div class="tool-actions"><button class="primary" id="print-resume" type="button" disabled>Print / Save PDF</button><button class="outline" id="download-resume" type="button" disabled>Download text</button><button class="outline" id="download-resume-html" type="button" disabled>Download HTML</button><button class="outline" type="reset">Clear form</button></div>
 </form>
 <div class="tool-panel preview-panel">

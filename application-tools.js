@@ -384,6 +384,39 @@ const resumeTemplates = {
   video: { order: ["summary", "skills", "experience", "projects", "education", "certificates"], titles: { summary: "Opening introduction", projects: "Work example to describe" }, extra: "Closing lines", help: "Write a short spoken script. Use it to record your introduction separately." }
 };
 
+const templateDesigns = {
+  ats: "basic", chronological: "professional", functional: "minimalist", hybrid: "modern",
+  targeted: "professional", fresher: "basic", student: "minimalist", internship: "modern",
+  experienced: "professional", executive: "executive", software: "modern", engineering: "professional",
+  banking: "executive", teaching: "academic", medical: "academic", change: "modern",
+  gap: "minimalist", return: "professional", freelancer: "creative", parttime: "basic",
+  campus: "modern", cv: "academic", biodata: "basic", letter: "letter",
+  portfolio: "creative", web: "modern", video: "minimalist"
+};
+const customSections = byId("resume-custom-sections");
+byId("resume-add-section").addEventListener("click", () => {
+  customSections.append(byId("resume-section-template").content.cloneNode(true));
+  customSections.lastElementChild.querySelector(".resume-custom-title").focus();
+});
+customSections.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const row = button.closest(".resume-custom-row");
+  if (button.hasAttribute("data-section-remove")) {
+    const focusTarget = row.nextElementSibling || row.previousElementSibling;
+    row.remove();
+    (focusTarget?.querySelector(".resume-custom-title") || byId("resume-add-section")).focus();
+  } else {
+    const before = button.dataset.sectionMove === "-1";
+    const neighbour = before ? row.previousElementSibling : row.nextElementSibling;
+    if (neighbour) {
+      if (before) neighbour.before(row);
+      else neighbour.after(row);
+      button.focus();
+    }
+  }
+  updateResume();
+});
 const resumeExtras = new Map();
 let previousResumeType = "";
 
@@ -398,7 +431,7 @@ function updateResume() {
   const data = new FormData(resumeForm);
   const value = key => String(data.get(key) ?? "").trim();
   const template = resumeTemplates[value("template")] || resumeTemplates.ats;
-  const design = value("design");
+  const design = value("design") === "auto" ? templateDesigns[selectedType] || "basic" : value("design");
   const contact = ["email", "phone", "city", "portfolio"].map(value).filter(Boolean).join(" · ");
   const lines = [];
   resumePrint.dataset.design = design;
@@ -446,6 +479,13 @@ function updateResume() {
     }
   }
 
+  for (const row of customSections.children) {
+    const body = row.querySelector(".resume-custom-body").value.trim();
+    if (!body) continue;
+    add(resumePrint, "h3", row.querySelector(".resume-custom-title").value.trim() || "Additional information");
+    add(resumePrint, "p", body);
+  }
+
   const empty = lines.length === 0;
   resumePrint.hidden = empty;
   byId("resume-empty").hidden = !empty;
@@ -457,6 +497,7 @@ function updateResume() {
 resumeForm.addEventListener("input", updateResume);
 resumeForm.addEventListener("reset", () => {
   resumeExtras.clear();
+  customSections.replaceChildren();
   previousResumeType = "";
   setTimeout(updateResume, 0);
 });
@@ -471,6 +512,11 @@ const resumeDocumentStyles = `
 .resume-preview[data-design=minimalist] h3 { border: 0; font-weight: 650; }
 .resume-preview[data-design=creative] .resume-heading { padding: 12px; border: 2px solid #783c82; }
 .resume-preview[data-design=creative] h3 { color: #6b2d73; border-color: #b47aba; }
+.resume-preview[data-design=executive] .resume-heading { border-block: 2px solid #9b793e; padding: 10px 0; }
+.resume-preview[data-design=academic] { font-family: Georgia, serif; }
+.resume-preview[data-design=academic] .resume-heading { text-align: center; border-bottom: 1px solid #626e7d; }
+.resume-preview[data-design=letter] h3 { border: 0; }
+.resume-preview[data-design=letter] > p { margin: 1em 0; }
 `;
 function saveResumeFile(content, type, extension) {
   const url = URL.createObjectURL(new Blob([content], { type }));

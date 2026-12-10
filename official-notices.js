@@ -19,6 +19,8 @@ fetch(noticeFeed, { cache: "no-cache" })
       const official =
         (url.origin === "https://vidhansabha.bihar.gov.in" && pdf && path.startsWith("/pdf/recruitment/")) ||
         (url.origin === "https://nta.ac.in" && pdf && path.startsWith("/download/notice/notice_")) ||
+        (url.origin === "https://www.uppbpb.gov.in" && pdf && path.startsWith("/filesuploaded/notice/")) ||
+        (url.origin === "https://recruitment.sbi.bank.in" && /^\/[a-z0-9-]+\/apply\/?$/.test(path)) ||
         (url.origin === "https://www.upsc.gov.in" &&
           ((pdf && path.startsWith("/uploads/")) || path.startsWith("/active-examinations/")));
       if (!official || typeof notice.title !== "string") continue;
@@ -27,11 +29,27 @@ fetch(noticeFeed, { cache: "no-cache" })
       link.href = url.href;
       link.textContent = notice.title;
       const organization = document.createElement("small");
-      organization.textContent = notice.organization;
+      organization.textContent = [notice.organization, notice.deadline && "Last date " + notice.deadline, "Official source"].filter(Boolean).join(" · ");
       link.append(organization);
       row.append(link);
       list.append(row);
     }
-    noticeSection.hidden = !list.childElementCount;
+    const status = noticeSection.querySelector("[data-notice-status]");
+    const rows = [...list.children];
+    const toggle = noticeSection.querySelector("[data-notice-more]");
+    if (status) status.textContent = rows.length ? rows.length + " official notices" : "No new notices from connected sources yet.";
+    if (rows.length > 6 && toggle) {
+      function showAll(all) {
+        rows.slice(6).forEach(row => { row.hidden = !all; });
+        toggle.textContent = all ? "Show fewer notices" : "Show all notices";
+        toggle.setAttribute("aria-expanded", String(all));
+      }
+      toggle.hidden = false;
+      showAll(false);
+      toggle.addEventListener("click", () => showAll(toggle.getAttribute("aria-expanded") !== "true"));
+    }
   })
-  .catch(error => console.warn(error.message));
+  .catch(() => {
+    const status = noticeSection.querySelector("[data-notice-status]");
+    if (status) status.textContent = "The notice feed is temporarily unavailable.";
+  });
