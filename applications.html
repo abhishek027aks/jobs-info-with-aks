@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Applications and Eligibility | Jobs Info With AKS</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dashboard.css"><link rel="stylesheet" href="tools.css"><link rel="stylesheet" href="homepage.css"><script src="clock.js?v=4" defer></script><script src="applications.js" defer></script></head>
+<body><header class="site-status"><div class="wrap site-status-row"><a href="./">← Jobs Info With AKS</a><time data-ist></time><a href="https://www.youtube.com/@JOBSINFOWITHAKS">YouTube</a></div></header>
+<main class="wrap form-guide">
+<h1>My Applications</h1><p>Check notice requirements, compare forms and track applications on this device.</p>
+<nav class="guide-jump"><a href="#saved-forms">Saved forms</a><a href="#eligibility-check">Eligibility &amp; fees</a><a href="#compare-forms">Compare</a><a href="#application-documents">Documents</a></nav>
+<section class="guide-card" id="saved-forms"><h2>Saved forms &amp; reminders</h2><p>Deadline reminders appear here from three days before closing. Open this page to view them.</p><div id="tracked-forms"></div></section>
+<section class="guide-card" id="eligibility-check"><h2>Age, eligibility and fee checker</h2>
+<form id="eligibility-form" class="tool-fields">
+<label>Form<select name="form"><option value="">Age calculator only</option><option value="up">UP Police Civil Police SI</option><option value="bihar">Bihar Vidhan Sabha Office Attendant</option><option value="ccl">CCL Apprenticeship</option></select></label>
+<label>Date of birth<input required type="date" name="dob"></label><label>Cutoff date<input required type="date" name="cutoff"></label>
+<label>Highest qualification<select name="qualification"><option value="">Select</option><option value="10">Class 10</option><option value="12">Class 12</option><option value="iti">ITI</option><option value="diploma">Diploma</option><option value="degree">Graduation</option></select></label>
+<label>Category<select name="category"><option>General</option><option>EWS</option><option>OBC</option><option>EBC</option><option>SC</option><option>ST</option><option>PwD</option></select></label>
+<label>Gender<select name="gender"><option value="male">Male</option><option value="female">Female</option></select></label>
+<label>Bihar domicile<select name="domicile"><option value="">Choose if relevant</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+<div><button class="primary" type="submit">Check</button></div></form>
+<p id="eligibility-output" role="status"></p><p class="muted">This checks selected rules from the linked notices. Confirm all criteria before paying or submitting.</p></section>
+<section class="guide-card" id="compare-forms"><h2>Compare two forms</h2><div class="tool-fields"><label>First form<select id="compare-a"></select></label><label>Second form<select id="compare-b"></select></label></div><div class="guide-table"><table id="comparison"></table></div></section>
+<section class="guide-card" id="application-documents"><h2>Application document checklist</h2><div class="tool-fields" id="job-documents">
+<label><input type="checkbox" value="id"> Photo ID</label><label><input type="checkbox" value="edu"> Marksheets and certificates</label><label><input type="checkbox" value="category"> Category / domicile certificate if required</label><label><input type="checkbox" value="photo"> Photo and signature</label><label><input type="checkbox" value="proof"> Application printout and payment receipt</label></div><p><a href="tools.html#photo">Resize photo or signature</a></p></section>
+<section class="guide-card" id="marks"><h2>Answer key marks calculator</h2><p>Use the marking scheme for your exam. Enter the penalty as a positive number.</p>
+<form id="marks-form" class="tool-fields"><label>Correct answers<input type="number" name="correct" min="0" required></label><label>Incorrect answers<input type="number" name="incorrect" min="0" required></label><label>Marks per correct answer<input type="number" name="perCorrect" step="any" min="0" required></label><label>Penalty per incorrect answer<input type="number" name="penalty" step="any" min="0" required></label><div><button type="submit" class="primary">Calculate marks</button></div></form><p id="marks-output" role="status"></p></section>
+</main><footer><div class="wrap"><a class="footer-youtube" href="privacy.html">Privacy Policy</a><a class="footer-youtube" href="contact.html">Contact</a></div></footer></body></html>

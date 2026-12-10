@@ -76,6 +76,7 @@ function renderPdfFiles() {
       clearPdfOutput();
     });
     label.append(input);
+    if (["image/jpeg","image/png"].includes(item.file.type)) label.hidden = true;
     const actions = document.createElement("div");
     actions.className = "tool-actions";
     for (const [direction, text] of [[-1, "Up"], [1, "Down"]]) {
@@ -116,6 +117,15 @@ byId("pdf-form").addEventListener("submit", async event => {
     await loadToolScript("https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js");
     const output = await PDFLib.PDFDocument.create();
     for (const { file, pages } of pdfFiles) {
+      if (["image/jpeg", "image/png"].includes(file.type)) {
+        const image = await (file.type === "image/jpeg" ? output.embedJpg(await file.arrayBuffer()) : output.embedPng(await file.arrayBuffer()));
+        const scale = Math.min(1, 547 / image.width, 794 / image.height);
+        const width = image.width * scale;
+        const height = image.height * scale;
+        const page = output.addPage([595, 842]);
+        page.drawImage(image, { x: (595-width)/2, y: (842-height)/2, width, height });
+        continue;
+      }
       let source;
       try {
         source = await PDFLib.PDFDocument.load(await file.arrayBuffer());

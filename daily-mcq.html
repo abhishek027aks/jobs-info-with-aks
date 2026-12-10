@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="daily-mcq.css?v=2">
 <script src="clock.js?v=3" defer></script>
 <script src="daily-questions.js?v=2" defer></script>
-<script src="daily-mcq.js?v=3" defer></script>
+<script src="daily-mcq.js?v=4" defer></script>
 </head>
 <body>
 <main class="posts-wrap quiz-page">
@@ -30,7 +30,7 @@
 <option value="electrical">Electrical Technical · विद्युत</option>
 <option value="english">English Grammar · अंग्रेज़ी व्याकरण</option>
 </select>
-<p id="quiz-score" role="status"></p><progress id="quiz-meter" max="50" value="0" aria-label="Questions reviewed"></progress>
+<label for="quiz-mode">Practice mode</label><select id="quiz-mode"><option value="50">Full practice · 50 questions</option><option value="10">Quick test · 10 questions</option></select><p id="quiz-score" role="status"></p><p id="quiz-session"></p><progress id="quiz-meter" max="50" value="0" aria-label="Questions reviewed"></progress>
 </div>
 <section id="quiz-content" class="post-panel" aria-labelledby="quiz-question">
 <p id="quiz-progress"></p>

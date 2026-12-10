@@ -35,7 +35,7 @@
   const siteQuery = byId("site-query");
   const searchResults = byId("site-results");
   const pageLinks = [...document.querySelectorAll(
-    ".form-intro a, #latest-jobs li a, #important-notices li a, #admit-cards li a, #exam-results li a, #form-help li a, #answer-keys li a, .desk-tools a, #resources article a"
+    ".home-trending a, .home-prep-grid a, #latest-jobs li a, #important-notices li a, #admit-cards li a, #exam-results li a, #form-help li a, #answer-keys li a, .desk-tools a, #resources article a"
   )].map(link => ({
     title: (link.querySelector("strong") ?? link).textContent.trim(),
     text: link.textContent + " " + (link.closest("section")?.querySelector("h2")?.textContent ?? ""),
@@ -48,9 +48,22 @@
   search.addEventListener("submit", event => {
     event.preventDefault();
     const value = siteQuery.value.trim();
-    if (!value) return;
-    const terms = value.toLowerCase().split(/\s+/);
-    const matches = searchable.filter(item => terms.every(term => item.text.toLowerCase().includes(term)));
+    const qualification = byId("home-qualification").value;
+    const state = byId("home-state").value;
+    const deadline = byId("home-deadline").value;
+    const terms = value.toLowerCase().split(/\s+/).filter(Boolean);
+    const cards = [...document.querySelectorAll(".home-post-card")].map(card => ({
+      title: card.dataset.title, url: card.dataset.url, text: card.textContent,
+      qualifications: card.dataset.qualifications.split("|"), state: card.dataset.state,
+      days: deadlineDays(card.dataset.deadline)
+    }));
+    const collection = qualification || state || deadline ? cards : [...cards, ...searchable];
+    const matches = [...new Map(collection.filter(item =>
+      terms.every(term => item.text.toLowerCase().includes(term)) &&
+      (!qualification || item.qualifications.includes(qualification)) &&
+      (!state || item.state === state) &&
+      (!deadline || (item.days !== null && item.days >= 0 && item.days <= Number(deadline)))
+    ).map(item => [new URL(item.url, location.href).href, item])).values()];
     byId("site-search-list").replaceChildren(...matches.map(item => {
       const row = document.createElement("li");
       const link = document.createElement("a");
@@ -60,8 +73,8 @@
       return row;
     }));
     byId("site-search-status").textContent = matches.length
-      ? `${matches.length} result${matches.length === 1 ? "" : "s"} for “${value}”`
-      : `No results for “${value}”. Try CCL, SSC, admit card or photo.`;
+      ? matches.length + (matches.length === 1 ? " result" : " results")
+      : "No matching results. Try a broader search or clear a filter.";
     searchResults.hidden = false;
     byId("site-results-title").focus();
   });

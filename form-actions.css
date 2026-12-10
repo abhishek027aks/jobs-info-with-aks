@@ -1,0 +1,4 @@
+.form-action-bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; position:sticky; top:0; z-index:2; background:#f4f7fc; border:1px solid #dce4f2; padding:7px; border-radius:10px; margin:0 0 10px; }
+.form-action-bar .primary,.form-action-bar .outline { min-height:44px; padding:6px 10px; }
+.form-action-bar span { font-size:.9rem; color:#324666; }
+@media print { .form-action-bar { display:none; } }

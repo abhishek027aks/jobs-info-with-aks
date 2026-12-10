@@ -67,6 +67,14 @@ postForm.addEventListener("submit", async event => {
       noticeLabel: editingPost?.noticeLabel,
       apply: officialUrl(fields.get("apply")),
       publishedAt: editingPost?.publishedAt || new Date().toISOString(),
+      state: editingPost?.state,
+      qualification: editingPost?.qualification,
+      qualifications: editingPost?.qualifications,
+      vacancies: editingPost?.vacancies,
+      initials: editingPost?.initials,
+      walkIn: editingPost?.walkIn,
+      officialSource: true,
+      updatedAt: new Date().toISOString(),
       visibleFrom
     };
     document.querySelector("#preview").replaceChildren(renderPost(draft, true));

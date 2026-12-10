@@ -6,9 +6,9 @@
 <meta name="description" content="Find government recruitment, private engineering jobs, admit cards, results and official application links on Jobs Info With AKS. Use free photo, PDF and resume tools.">
 <title>Jobs Info With AKS | Government Jobs, Exam Updates &amp; Application Tools</title>
 <link rel="stylesheet" href="style.css?v=11">
-<script src="app.js?v=3" defer></script><link rel="stylesheet" href="posts.css"><script src="posts.js" defer></script><script src="official-notices.js" defer></script>
-<link rel="stylesheet" href="dashboard.css?v=4">
-<script src="clock.js?v=3" defer></script><script src="dashboard.js?v=3" defer></script>
+<script src="app.js?v=3" defer></script><link rel="stylesheet" href="posts.css"><script src="posts.js?v=2" defer></script><script src="official-notices.js" defer></script>
+<link rel="stylesheet" href="dashboard.css?v=4"><link rel="stylesheet" href="homepage.css">
+<script src="clock.js?v=4" defer></script><script src="dashboard.js?v=4" defer></script>
 <link rel="canonical" href="https://abhishek027aks.github.io/jobs-info-with-aks/">
 <meta property="og:site_name" content="Jobs Info With AKS">
 <meta property="og:title" content="Jobs Info With AKS | Government Jobs, Exam Updates &amp; Application Tools">
@@ -25,35 +25,22 @@
 }
 </script>
 <meta name="google-site-verification" content="_MK3OnMbpglPK7q70ujcyaLeRUmEaReN-KgQ0siqs5I">
-</head>
-<body>
+<script src="homepage.js" defer></script></head>
+<body class="aks-home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="desk-header list-header">
 <div class="site-status" aria-label="India time and connection speed">
 <div class="wrap site-status-row">
 <time class="site-status-clock" data-ist></time>
-<div class="site-speed">
-<button type="button" class="outline" data-speed-test>Check internet speed</button>
-<span data-speed-output role="status"></span>
-</div>
+<button class="outline" type="button" id="home-theme" aria-pressed="false">Dark mode</button>
 <a class="site-youtube" href="https://www.youtube.com/@JOBSINFOWITHAKS"><span aria-hidden="true">▶</span> YouTube Channel</a>
 </div>
 </div>
 
 <div class="wrap list-masthead"><div class="list-brand-block">
 <a class="brand" href="./"><span class="logo">AKS</span><span>Jobs Info With AKS<small>India Job Search &amp; Career Guide</small></span></a>
-</div></div><div class="wrap list-search-row"><form id="site-search" class="desk-search" role="search">
-<label class="sr-only" for="site-query">Search jobs, exams and tools</label>
-<input type="search" id="site-query" placeholder="Search jobs, exams, admit cards…" required>
-<button class="outline" type="submit">Search</button>
-</form>
-<div class="desk-account">
-<a class="desk-bell" href="#important-notices"><span aria-hidden="true">🔔</span> Notifications</a>
-<button class="primary" id="open-profile" type="button">My profile</button>
-</div>
-</div>
-<nav class="wrap desk-nav simple-nav" aria-label="Main navigation">
-<a href="#latest-jobs">Latest Forms</a><a href="#admit-cards">Admit Cards</a><a href="#exam-results">Results</a><a href="#answer-keys">Answer Keys</a><a href="#form-help">Documents</a><a href="#syllabus">Syllabus</a><a href="exam-preparation.html">Exam Preparation</a><a href="daily-mcq.html">Daily MCQ</a><a href="#application-tools">Tools</a><button class="plain" type="button" id="saved" aria-pressed="false">Saved</button>
+</div></div><div class="wrap home-menu-bar"><button class="outline" id="home-menu" type="button" aria-controls="home-nav" aria-expanded="false">☰ Menu</button></div><nav id="home-nav" class="wrap desk-nav simple-nav" aria-label="Main navigation">
+<a href="#latest-jobs">Latest Forms</a><a href="#admit-cards">Admit Cards</a><a href="#exam-results">Results</a><a href="#answer-keys">Answer Keys</a><a href="#form-help">Documents</a><a href="#syllabus">Syllabus</a><a href="exam-preparation.html">Exam Preparation</a><a href="daily-mcq.html">Daily MCQ</a><a href="#application-tools">Tools</a><a href="applications.html">My Applications</a><button class="plain" type="button" id="saved" aria-pressed="false">Saved</button>
 </nav>
 </header>
 
@@ -65,21 +52,29 @@
 <button class="plain" id="close-search" type="button">Close results</button>
 </section>
 
-<section class="form-intro" aria-labelledby="home-title">
-<div><h1 id="home-title">Find a form</h1><p>CCL Apprenticeship · 1,181 seats · Last date 22 December 2026</p></div>
-<a class="primary" href="ccl-apprenticeship.html">CCL form details &amp; apply</a>
+<section class="home-hero" aria-labelledby="home-title">
+<div class="home-hero-title"><h1 id="home-title">Aaj ki Latest Sarkari Naukri &amp; Forms</h1><div class="desk-account"><a class="desk-bell" href="#important-notices">Notifications</a><button class="outline" id="open-profile" type="button">My profile</button></div></div>
+<p>Jobs, apprenticeships aur exam updates. Apply karne se pehle official notice dekhein.</p>
+<form id="site-search" class="home-search" role="search">
+<label class="home-keyword">Search<input type="search" id="site-query" placeholder="Job, department, exam or tool"></label>
+<label>Qualification<select id="home-qualification"><option value="">Any qualification</option><option>10th</option><option>12th</option><option>ITI</option><option>Diploma</option><option>Graduate</option></select></label>
+<label>State<select id="home-state"><option value="">All locations</option><option>Uttar Pradesh</option><option>Bihar</option><option>Jharkhand</option><option>Telangana</option></select></label>
+<label>Last date<select id="home-deadline"><option value="">Any date</option><option value="3">Next 3 days</option><option value="7">Next 7 days</option><option value="30">Next 30 days</option></select></label>
+<button class="primary" type="submit">Search</button>
+</form>
+<nav class="home-trending" aria-label="Popular recruitment links"><a href="up-police-si-2026.html">UP Police SI</a><a href="ccl-apprenticeship.html">CCL Apprenticeship</a><a href="https://ssc.gov.in/">SSC</a><a href="https://www.rrbcdg.gov.in/employment-notices.php">Railway</a></nav>
 </section>
-<nav class="list-shortcuts" aria-label="Popular links">
+<aside class="home-deadlines" id="home-deadlines" aria-labelledby="home-deadline-title" hidden><strong id="home-deadline-title">Closing soon</strong><ul></ul></aside><nav class="list-shortcuts" aria-label="Popular links">
 <a href="ccl-apprenticeship.html">CCL Apprenticeship</a>
 <a href="tools.html#photo">Photo &amp; Signature</a>
 <a href="tools.html#resume">Resume Builder</a>
 <a href="tools.html#pdf">PDF Editor</a>
 </nav>
-<section class="desk-section post-panel" id="public-posts" hidden aria-labelledby="public-posts-title"><h2 id="public-posts-title">Latest posts</h2><div id="public-post-list"></div></section>
+<section class="desk-section" id="public-posts" aria-labelledby="public-posts-title"><h2 id="public-posts-title">Latest job and exam updates</h2><div id="public-post-list" class="home-post-grid"></div></section>
 <section class="desk-section post-panel" id="official-notices" hidden aria-labelledby="official-notices-title"><h2 id="official-notices-title">New official notices</h2><ul class="desk-list"></ul></section>
 <div class="form-boards desk-section">
 <section class="desk-box" id="latest-jobs" aria-labelledby="latest-title">
-<div class="desk-box-head"><h2 id="latest-title">Latest Forms</h2><a href="#jobs">All portals</a></div>
+<div class="desk-box-head"><h2 id="latest-title">Latest Forms</h2><a href="#site-search">Search forms</a></div>
 <ul class="desk-list"><li><a href="up-police-si-2026.html"><strong>UP Police SI Recruitment 2026</strong><small>1,668 vacancies · Apply by 4 January 2027</small></a></li><li><a href="ccl-apprenticeship.html">CCL Apprenticeship 2026–27</a></li>
 <li><a href="engineering-jobs.html"><strong>Engineering and IIFM recruitment</strong><small>Official notices, eligibility and application links</small></a></li>
 <li><a href="https://ssc.gov.in/home/apply"><strong>SSC exam applications</strong><small>Official application portal</small></a></li>
@@ -87,7 +82,7 @@
 </ul>
 </section>
 <section class="desk-box" id="admit-cards" aria-labelledby="admit-title">
-<div class="desk-box-head"><h2 id="admit-title">Admit Cards</h2></div>
+<div class="desk-box-head"><h2 id="admit-title">Admit Cards</h2><a href="https://ssc.gov.in/home/admit-card">SSC portal</a></div>
 <ul class="desk-list">
 <li><a href="bihar-board-exam-2027.html#admit-cards">Bihar Board Class 10 &amp; 12 admit-card status</a></li>
 <li><a href="https://ssc.gov.in/home/admit-card">SSC admit cards</a></li>
@@ -96,7 +91,7 @@
 </ul>
 </section>
 <section class="desk-box" id="exam-results" aria-labelledby="results-title">
-<div class="desk-box-head"><h2 id="results-title">Results</h2></div>
+<div class="desk-box-head"><h2 id="results-title">Results</h2><a href="https://ssc.gov.in/home/result">SSC portal</a></div>
 <ul class="desk-list">
 <li><a href="https://ssc.gov.in/home/result">SSC results</a></li>
 <li><a href="https://www.upsc.gov.in/previous-exam-details/">UPSC exam results and papers</a></li>
@@ -104,6 +99,13 @@
 </ul>
 </section>
 </div>
+<section class="desk-section home-prep" aria-labelledby="home-prep-title">
+<h2 id="home-prep-title">Prepare for your exam</h2>
+<div class="home-prep-grid">
+<a href="daily-mcq.html"><strong>Daily MCQ</strong><span>50 questions per subject · Hindi and English solutions</span></a>
+<a href="exam-preparation.html"><strong>Exam Preparation</strong><span>Find exams by qualification and explore the syllabus topics</span></a>
+</div>
+</section>
 <section id="application-tools" class="desk-section" aria-labelledby="tools-title">
 <div class="desk-box-head"><h2 id="tools-title">Application Tools</h2><a href="tools.html">All tools</a></div>
 <nav class="desk-tools" aria-label="Application tools">
@@ -130,7 +132,7 @@
 <section class="desk-box" id="answer-keys" aria-labelledby="answers-title">
 <div class="desk-box-head"><h2 id="answers-title">Answer Keys &amp; Syllabus</h2></div>
 <ul class="desk-list">
-<li><a href="https://ssc.gov.in/home/answer-key">SSC answer keys</a></li>
+<li><a href="https://ssc.gov.in/home/answer-key">SSC answer keys</a></li><li><a href="applications.html#marks">Calculate answer key marks</a></li>
 <li><a href="https://ssc.gov.in/for-candidates/syllabus">SSC syllabus</a></li>
 <li><a href="https://www.upsc.gov.in/previous-exam-details/">UPSC papers and answer keys</a></li>
 </ul>
@@ -184,13 +186,15 @@
 <div class="desk-box-head"><h2 id="ccl-title">CCL Apprenticeship 2026–27</h2><a href="ccl-apprenticeship.html">Open full form guide</a></div>
 <p>1,181 training seats · Application deadline 22 December 2026.</p>
 </section>
+<section class="desk-section home-follow desk-box" aria-labelledby="home-follow-title">
+<div><h2 id="home-follow-title">Follow Jobs Info With AKS</h2><p>Subscribe on YouTube and tap the bell for new video notifications.</p></div>
+<div class="home-follow-actions"><a class="primary" href="https://www.youtube.com/@JOBSINFOWITHAKS?sub_confirmation=1">Subscribe on YouTube</a><button class="outline" type="button" id="home-alerts">Enable browser alerts</button><p id="home-alert-status" role="status">Browser alerts check for new posts while this page is open.</p></div>
+</section>
 </main>
+<nav class="home-bottom" aria-label="Quick navigation"><a href="#latest-jobs">Forms</a><a href="#exam-results">Results</a><a href="#admit-cards">Admit Card</a><a href="#application-tools">Tools</a></nav>
 <footer class="desk-footer"><div class="wrap">
-<section id="about"><img src="portrait.png" alt="Portrait of AKS" width="60" height="60"><div><strong>Jobs Info With AKS</strong><p>Independent recruitment and exam guide.</p></div></section>
-<div><strong>Quick links</strong><p><a href="#jobs">Official portals</a> · <a href="#application-tools">Tools</a> · <a href="#privacy">Privacy</a></p></div>
-<div id="privacy"><strong>Privacy</strong><p>Profile and bookmarks stay in this browser. Application tools process your files on your device.</p></div>
-
-<a class="footer-youtube" href="https://www.youtube.com/@JOBSINFOWITHAKS">Jobs Info With AKS on YouTube</a>
+<section id="about"><img src="portrait.png" alt="Abhishek Kumar Singh" width="88" height="88" loading="lazy"><div><strong>Founder: Abhishek Kumar Singh</strong><p>Jobs Info With AKS is an independent website that links to official recruitment sources.</p></div></section>
+<div><strong>Jobs Info With AKS</strong><p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="privacy.html">Privacy Policy</a></p></div><a class="footer-youtube" href="https://www.youtube.com/@JOBSINFOWITHAKS">Jobs Info With AKS on YouTube</a>
 </div></footer>
 <dialog id="profile-dialog" aria-labelledby="profile-title">
 <div class="dialog-head"><h2 id="profile-title">My profile</h2><form method="dialog"><button class="outline" aria-label="Close profile">✕</button></form></div>

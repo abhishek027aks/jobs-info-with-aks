@@ -20,7 +20,7 @@ const speedButton = document.querySelector("[data-speed-test]");
 const speedOutput = document.querySelector("[data-speed-output]");
 const speedNumber = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
 
-speedButton.addEventListener("click", async () => {
+speedButton?.addEventListener("click", async () => {
   if (!navigator.onLine) {
     speedOutput.textContent = "Offline. Reconnect and try again.";
     return;
