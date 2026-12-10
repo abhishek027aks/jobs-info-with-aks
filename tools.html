@@ -6,8 +6,8 @@
 <meta name="description" content="Resize job application photos and signatures, convert file sizes, and create a printable resume.">
 <title>Application Tools | Jobs Info With AKS</title>
 <link rel="stylesheet" href="style.css?v=11">
-<link rel="stylesheet" href="tools.css?v=7">
-<script src="application-tools.js?v=6" defer></script><script src="resume-checklist.js" defer></script>
+<link rel="stylesheet" href="tools.css?v=8">
+<script src="application-tools.js?v=7" defer></script><script src="resume-checklist.js" defer></script>
 <script src="clock.js?v=3" defer></script><script src="document-tools.js?v=2" defer></script>
 <link rel="canonical" href="https://abhishek027aks.github.io/jobs-info-with-aks/tools.html">
 <meta property="og:site_name" content="Jobs Info With AKS">
@@ -111,6 +111,11 @@
 <section id="resume" class="tool-section" aria-labelledby="resume-title">
 <h2 id="resume-title">Resume builder</h2><p><a href="#resume-guide">Resume guide और documents checklist देखें</a></p>
 <p>Enter your details and check the live preview. Print the current draft or choose <strong>Save as PDF</strong> in the print dialog.</p>
+<section class="tool-panel resume-gallery" aria-labelledby="resume-gallery-title">
+<h3 id="resume-gallery-title">Choose a resume template</h3>
+<label for="resume-template-group">Template category</label><select id="resume-template-group"></select>
+<div id="resume-template-cards" class="resume-template-cards" role="group" aria-label="Templates"></div>
+</section>
 <div class="tool-layout">
 <form id="resume-form" class="tool-panel">
 <fieldset><legend>1. Choose your template</legend>
@@ -121,6 +126,9 @@
 </optgroup>
 <optgroup label="Experience">
 <option value="fresher">Fresher</option><option value="student">Student</option><option value="internship">Internship</option><option value="experienced">Experienced</option><option value="executive">Executive</option>
+</optgroup>
+<optgroup label="Design and style">
+<option value="basic">Basic</option><option value="professional">Professional</option><option value="modern">Modern</option><option value="minimalist">Minimalist</option><option value="creative">Creative</option>
 </optgroup>
 <optgroup label="Industry">
 <option value="software">IT / Software</option><option value="engineering">Engineering</option><option value="banking">Banking &amp; Finance</option><option value="teaching">Teaching</option><option value="medical">Medical</option>
@@ -185,10 +193,6 @@
 <h2 id="resume-guide-title">Resume Guide और Job Documents</h2>
 <p>Resume में शिक्षा, कौशल, अनुभव, प्रोजेक्ट और उपलब्धियाँ लिखें। आवेदन के अनुसार सबसे प्रासंगिक जानकारी चुनें, ताकि नियोक्ता को आपकी योग्यता जल्दी समझ आए।</p>
 <div class="tool-actions"><a class="primary" href="#resume">Resume बनाएं</a><a class="outline" href="#resume-checklist">Documents checklist</a></div>
-<figure class="resume-visual">
-<a href="resume-types-guide.webp" aria-label="Open the resume formats poster at full size"><img src="resume-types-guide.webp" loading="lazy" alt="Visual examples of resume formats grouped by experience, design, industry and career situation, with related professional documents"></a>
-<figcaption>Resume के उदाहरण · <a href="resume-types-guide.webp">पोस्टर बड़े आकार में खोलें</a></figcaption>
-</figure>
 <details class="tool-advanced"><summary>Resume, CV, Biodata और अन्य documents में अंतर</summary><div class='resume-table'><table><thead><tr><th scope="col">Document</th><th scope="col">कहाँ काम आता है</th><th scope="col">सामान्य लंबाई</th></tr></thead><tbody><tr><th scope="row">Resume</th><td>Private और corporate jobs</td><td>1–2 pages</td></tr>
 <tr><th scope="row">CV (Curriculum Vitae)</th><td>Academic, research और teaching roles</td><td>2–10+ pages</td></tr>
 <tr><th scope="row">Biodata</th><td>Personal details और कुछ सरकारी आवेदन</td><td>1–3 pages</td></tr>
