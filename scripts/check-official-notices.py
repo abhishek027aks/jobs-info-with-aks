@@ -178,15 +178,18 @@ def parse_entries(source, html):
 
 
 def fetch_entries(source):
-    # curl follows the public careers page redirect and handles the site's TLS configuration.
-    if source == SBI:
+    source_host = urlsplit(source).netloc
+    # These sites can time out during TLS negotiation, so bound and retry connections.
+    if source == SBI or source_host == RRB_HOST:
         result = subprocess.run(["curl", "--fail", "--silent", "--show-error", "--location",
                                  "--proto", "=https", "--proto-redir", "=https",
-                                 "--max-time", "30", "--max-filesize", "10000000",
+                                 "--connect-timeout", "8", "--max-time", "15",
+                                 "--retry", "2", "--retry-all-errors", "--retry-max-time", "35",
+                                 "--max-filesize", "10000000",
                                  "--write-out", "\n%{url_effective}", source],
-                                check=True, capture_output=True)
+                                check=True, capture_output=True, timeout=55)
         html, final_url = result.stdout.rsplit(b"\n", 1)
-        if urlsplit(final_url.decode()).netloc != urlsplit(source).netloc:
+        if urlsplit(final_url.decode()).netloc != source_host:
             raise ValueError("Unexpected source host")
         return parse_entries(source, html.decode("utf-8", errors="replace"))
 
