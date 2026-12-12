@@ -1,7 +1,7 @@
 name: Check official recruitment notices
 on:
   schedule:
-    - cron: '13,43 * * * *'
+    - cron: '13,28,43,58 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -22,7 +22,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-      - run: python3 scripts/check-official-notices.py
+      - name: Check official sources
+        run: python3 scripts/check-official-notices.py
       - name: Publish updated feed
         run: |
           git add -- official-notices.json scripts/official-notices-seen.json

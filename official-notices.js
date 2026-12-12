@@ -21,6 +21,9 @@ fetch(noticeFeed, { cache: "no-cache" })
         (url.origin === "https://nta.ac.in" && pdf && path.startsWith("/download/notice/notice_")) ||
         (url.origin === "https://www.uppbpb.gov.in" && pdf && path.startsWith("/filesuploaded/notice/")) ||
         (url.origin === "https://recruitment.sbi.bank.in" && /^\/[a-z0-9-]+\/apply\/?$/.test(path)) ||
+        (url.origin === "https://ssc.gov.in" && pdf && path.startsWith("/api/attachment/uploads/masterdata/noticeboards/")) ||
+        (url.origin === "https://rrb.indianrailways.gov.in" && /^\/(chandigarh|chennai|mumbai|patna|prayagraj)$/.test(path)) ||
+        (url.origin === "https://www.isro.gov.in" && /^\/[a-z0-9_-]*recruitment[a-z0-9_-]*\.html$/.test(path)) ||
         (url.origin === "https://www.upsc.gov.in" &&
           ((pdf && path.startsWith("/uploads/")) || path.startsWith("/active-examinations/")));
       if (!official || typeof notice.title !== "string") continue;
@@ -29,7 +32,7 @@ fetch(noticeFeed, { cache: "no-cache" })
       link.href = url.href;
       link.textContent = notice.title;
       const organization = document.createElement("small");
-      organization.textContent = [notice.organization, notice.deadline && "Last date " + notice.deadline, "Official source"].filter(Boolean).join(" · ");
+      organization.textContent = [notice.organization, notice.published, notice.deadline && "Last date " + notice.deadline, "Official source"].filter(Boolean).join(" · ");
       link.append(organization);
       row.append(link);
       list.append(row);
