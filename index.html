@@ -6,8 +6,8 @@
 <meta name="description" content="Find government recruitment, private engineering jobs, admit cards, results and official application links on Jobs Info With AKS. Use free photo, PDF and resume tools.">
 <title>Jobs Info With AKS | Government Jobs, Exam Updates &amp; Application Tools</title>
 <link rel="stylesheet" href="style.css?v=11">
-<script src="app.js?v=3" defer></script><link rel="stylesheet" href="posts.css"><script src="posts.js?v=2" defer></script><script src="official-notices.js?v=3" defer></script>
-<link rel="stylesheet" href="dashboard.css?v=4"><link rel="stylesheet" href="homepage.css">
+<script src="app.js?v=3" defer></script><link rel="stylesheet" href="posts.css"><script src="posts.js?v=2" defer></script><script src="official-notices.js?v=4" defer></script>
+<link rel="stylesheet" href="dashboard.css?v=4"><link rel="stylesheet" href="homepage.css?v=2">
 <script src="clock.js?v=4" defer></script><script src="dashboard.js?v=4" defer></script>
 <link rel="canonical" href="https://abhishek027aks.github.io/jobs-info-with-aks/">
 <meta property="og:site_name" content="Jobs Info With AKS">
@@ -64,19 +64,11 @@
 </form>
 <nav class="home-trending" aria-label="Popular recruitment links"><a href="up-police-si-2026.html">UP Police SI</a><a href="ccl-apprenticeship.html">CCL Apprenticeship</a><a href="https://ssc.gov.in/">SSC</a><a href="https://www.rrbcdg.gov.in/employment-notices.php">Railway</a></nav>
 </section>
-<aside class="home-deadlines" id="home-deadlines" aria-labelledby="home-deadline-title" hidden><strong id="home-deadline-title">Closing soon</strong><ul></ul></aside><nav class="list-shortcuts" aria-label="Popular links">
-<a href="ccl-apprenticeship.html">CCL Apprenticeship</a>
-<a href="tools.html#photo">Photo &amp; Signature</a>
-<a href="tools.html#resume">Resume Builder</a>
-<a href="tools.html#pdf">PDF Editor</a>
-</nav>
-<section class="desk-section post-panel" id="official-notices" aria-labelledby="official-notices-title"><div class="desk-box-head"><h2 id="official-notices-title">Automatic official updates</h2><a href="https://github.com/abhishek027aks/jobs-info-with-aks/actions/workflows/official-notices.yml">Check run status</a></div><p data-notice-status role="status">Loading official notices…</p><ul id="auto-notice-list" class="desk-list"></ul><button type="button" class="outline" data-notice-more aria-controls="auto-notice-list" hidden>Show all notices</button></section>
-<section class="desk-section" id="public-posts" aria-labelledby="public-posts-title"><h2 id="public-posts-title">Latest job and exam updates</h2><div id="public-post-list" class="home-post-grid"></div></section>
-
-<div class="form-boards desk-section">
+<aside class="home-deadlines" id="home-deadlines" aria-labelledby="home-deadline-title" hidden><strong id="home-deadline-title">Closing soon</strong><ul></ul></aside>
+<div class="form-boards desk-section home-update-boards" aria-label="Job and exam updates">
 <section class="desk-box" id="latest-jobs" aria-labelledby="latest-title">
 <div class="desk-box-head"><h2 id="latest-title">Latest Forms</h2><a href="#site-search">Search forms</a></div>
-<ul class="desk-list"><li><a href="up-police-si-2026.html"><strong>UP Police SI Recruitment 2026</strong><small>1,668 vacancies · Apply by 4 January 2027</small></a></li><li><a href="ccl-apprenticeship.html">CCL Apprenticeship 2026–27</a></li>
+<ul class="desk-list" data-notice-list="jobs"><li><a href="up-police-si-2026.html"><strong>UP Police SI Recruitment 2026</strong><small>1,668 vacancies · Apply by 4 January 2027</small></a></li><li><a href="ccl-apprenticeship.html">CCL Apprenticeship 2026–27</a></li>
 <li><a href="engineering-jobs.html"><strong>Engineering and IIFM recruitment</strong><small>Official notices, eligibility and application links</small></a></li>
 <li><a href="https://ssc.gov.in/home/apply"><strong>SSC exam applications</strong><small>Official application portal</small></a></li>
 <li><a href="https://upsconline.nic.in/"><strong>UPSC exam applications</strong><small>Official candidate portal</small></a></li>
@@ -84,7 +76,7 @@
 </section>
 <section class="desk-box" id="admit-cards" aria-labelledby="admit-title">
 <div class="desk-box-head"><h2 id="admit-title">Admit Cards</h2><a href="admit-cards/">View all</a></div>
-<ul class="desk-list">
+<ul class="desk-list" data-notice-list="admit">
 <li><a href="bihar-board-exam-2027.html#admit-cards">Bihar Board Class 10 &amp; 12 admit-card status</a></li>
 <li><a href="https://ssc.gov.in/home/admit-card">SSC admit cards</a></li>
 <li><a href="https://upsconline.nic.in/">UPSC candidate portal</a></li>
@@ -93,13 +85,31 @@
 </section>
 <section class="desk-box" id="exam-results" aria-labelledby="results-title">
 <div class="desk-box-head"><h2 id="results-title">Results</h2><a href="results/">View all</a></div>
-<ul class="desk-list">
+<ul class="desk-list" data-notice-list="results">
 <li><a href="https://ssc.gov.in/home/result">SSC results</a></li>
 <li><a href="https://www.upsc.gov.in/previous-exam-details/">UPSC exam results and papers</a></li>
 <li><a href="https://www.ibps.in/">IBPS recruitment and results</a></li>
 </ul>
 </section>
+<section class="desk-box" id="answer-keys" aria-labelledby="answers-title">
+<div class="desk-box-head"><h2 id="answers-title">Answer Keys</h2><a href="answer-keys/">View all</a></div>
+<ul class="desk-list" data-notice-list="answers">
+<li><a href="https://ssc.gov.in/home/answer-key">SSC answer keys</a></li><li><a href="applications.html#marks">Calculate answer key marks</a></li>
+<li><a href="https://www.upsc.gov.in/previous-exam-details/">UPSC papers and answer keys</a></li>
+</ul>
+</section>
 </div>
+<details class="desk-box desk-section home-other-notices" id="official-notices">
+<summary>Other official notices</summary>
+<p data-notice-status role="status">Loading official notices…</p>
+<ul class="desk-list" data-notice-list="other"></ul>
+</details>
+<nav class="list-shortcuts" aria-label="Popular links">
+<a href="tools.html#photo">Photo &amp; Signature</a>
+<a href="tools.html#resume">Resume Builder</a>
+<a href="tools.html#pdf">PDF Editor</a>
+</nav>
+<section class="desk-section" id="public-posts" aria-labelledby="public-posts-title"><h2 id="public-posts-title">Community job posts</h2><div id="public-post-list" class="home-post-grid"></div></section>
 <section class="desk-section home-prep" aria-labelledby="home-prep-title">
 <h2 id="home-prep-title">Prepare for your exam</h2>
 <div class="home-prep-grid">
@@ -130,14 +140,7 @@
 <li><a href="https://www.digilocker.gov.in/">Open official DigiLocker</a></li>
 </ul>
 </section>
-<section class="desk-box" id="answer-keys" aria-labelledby="answers-title">
-<div class="desk-box-head"><h2 id="answers-title">Answer Keys &amp; Syllabus</h2></div>
-<ul class="desk-list">
-<li><a href="https://ssc.gov.in/home/answer-key">SSC answer keys</a></li><li><a href="applications.html#marks">Calculate answer key marks</a></li>
-<li><a href="https://ssc.gov.in/for-candidates/syllabus">SSC syllabus</a></li>
-<li><a href="https://www.upsc.gov.in/previous-exam-details/">UPSC papers and answer keys</a></li>
-</ul>
-</section><section class="desk-box" id="important-notices" aria-labelledby="notices-title">
+<section class="desk-box" id="important-notices" aria-labelledby="notices-title">
 <div class="desk-box-head"><h2 id="notices-title">Important Notifications</h2></div>
 <ul class="desk-list">
 <li><a href="ccl-apprenticeship.html#apply"><span><strong>CCL application and eligibility notice</strong><small>NAPS for Trade and Fresher · NATS for Technician and Graduate</small></span></a></li>

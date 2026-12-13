@@ -28,11 +28,13 @@
 .home-post-card details { margin-top:6px; width:100%; }
 .home-post-card summary { min-height:44px; padding-top:8px; }
 .home-post-card .home-post-action { margin:5px 0 0; }
-#latest-jobs .desk-box-head { background:#164cb5; }
-#admit-cards .desk-box-head { background:#13654e; }
-#exam-results .desk-box-head { background:#a44811; }
-:is(#latest-jobs,#admit-cards,#exam-results) .desk-box-head { color:white; border-radius:8px; padding:7px 10px; }
-:is(#latest-jobs,#admit-cards,#exam-results) .desk-box-head a { color:white; min-height:44px; display:flex; align-items:center; }
+.home-update-boards { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+.home-update-boards .desk-box-head { background:#102449; color:white; padding:7px 12px; border-top:3px solid #f7ca64; gap:10px; }
+.home-update-boards .desk-box-head a, .home-dark .home-update-boards .desk-box-head a:not(.primary) { color:white; min-height:44px; display:flex; align-items:center; }
+.home-update-boards .desk-list small, .home-other-notices .desk-list small { display:block; }
+.home-other-notices summary { min-height:44px; cursor:pointer; padding-block:10px; font-weight:700; }
+.notice-toggle { margin:8px 12px 12px; min-height:44px; }
+.notice-regions { display:flex; flex-wrap:wrap; gap:0 10px; }
 .home-prep-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .home-prep-grid a { display:grid; gap:7px; padding:17px; border:1px solid var(--line); border-radius:12px; background:var(--home-soft); color:var(--home-link); text-decoration:none; }
 .home-prep-grid strong { font-size:1.27rem; }
@@ -56,6 +58,7 @@
  .home-hero-title { flex-direction:column; }
 }
 @media(max-width:680px){
+ .home-update-boards { grid-template-columns:1fr; }
  .home-menu-bar { display:block; padding-block:5px; }
  .aks-home .desk-nav:not(.home-menu-open) { display:none; }
  .home-bottom { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); position:fixed; inset:auto 0 0; z-index:4; padding:3px 6px max(4px,env(safe-area-inset-bottom)); background:#102449; }
