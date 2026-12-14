@@ -2036,7 +2036,10 @@
     "https://nta.ac.in/Download/Notice/Notice_20261209113544.pdf",
     "https://nta.ac.in/Download/Notice/Notice_20261209155656.pdf",
     "https://nta.ac.in/Download/Notice/Notice_20261210140310.pdf",
-    "https://nta.ac.in/Download/Notice/Notice_20261211184016.pdf"
+    "https://nta.ac.in/Download/Notice/Notice_20261211184016.pdf",
+    "https://nta.ac.in/Download/Notice/Notice_20261214165053.pdf",
+    "https://nta.ac.in/Download/Notice/Notice_20261214174712.pdf",
+    "https://nta.ac.in/Download/Notice/Notice_20261214205920.pdf"
   ],
   "https://www.uppbpb.gov.in/Home/Notice": [
     "https://www.uppbpb.gov.in/FilesUploaded/Notice/1-%20Application%20Form%20Vigyapti%20Dated-04.12.20261e36f29e-6d40-44e1-afef-f0d3ddc6d69f.pdf",
@@ -2075,6 +2078,7 @@
   ],
   "https://ssc.gov.in/api/general-website/portal/notice-boards?page=1&limit=50&contentType=notice-boards&key=createdAt&order=DESC&isAttachment=true&language=english&attributes=id%2Cheadline%2CexamId%2CcontentType%2CredirectUrl%2CstartDate%2CendDate%2Clanguage%2CcreatedAt": [
     "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Corrigendum_English_04122026.pdf",
+    "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Final%20Result_Write-Up_CHTE_2025_14122026.pdf",
     "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important%20notice%20GD%20Constable%202026_25112026.pdf",
     "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/JE_Telecommunication_tentative_answer%20key_09122026.pdf",
     "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_for_re-exam_SICPO_2026_27112026.pdf",
@@ -2104,6 +2108,7 @@
     "https://www.isro.gov.in/ICRB_Recruitment12.html#Advt No.ISRO:ICRB:02(EMC-CEPO):2026 dated 28.07.2026 - Results of the interviews for CEPO posts",
     "https://www.isro.gov.in/ICRB_Recruitment12.html#Advt No.ISRO:ICRB:02(EMC-CEPO):2026 dated 28.07.2026 - Selection Panel for the post of Scientist/Engineer 'SC' (Electronics)",
     "https://www.isro.gov.in/ICRB_Recruitment12.html#Advt. No. ISRO:ICRB:02(EMC-CEPO):2026 dated 28-07-2026 - List of candidates screened-in for interview",
+    "https://www.isro.gov.in/ICRB_Recruitment13.html#Advt No. ISRO:ICRB:03(EMC):2026 dated 27-08-2026: Final/Revised Response Sheets for the CBT Held on 29-10-2026 for Scientist/Engineers 'SC' (EMC) and Redressal of Objections Received",
     "https://www.isro.gov.in/ICRB_Recruitment13.html#Advt No. ISRO:ICRB:03(EMC):2026 dated 27-08-2026: Schedule of Interview for the post of Scientist Engineer 'SC' Computer Science",
     "https://www.isro.gov.in/ICRB_Recruitment13.html#Advt No. ISRO:ICRB:03(EMC):2026 dated 27-08-2026: Schedule of Interview for the post of Scientist Engineer 'SC' Mechanical",
     "https://www.isro.gov.in/ICRB_Recruitment9.html#Advt No. ISRO:ICRB:02(EMC):2025 dated 27.05.2025 - Schedule of Interview for the post of Scientist/Engineer \u2018SC\u2019 [Mechanical] - BE002 - Phase-IV",
