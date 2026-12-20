@@ -1,5 +1,17 @@
 [
   {
+    "title": "Extension of last date for submission of Online Applications for Common Management Admission Test (CMAT)-2027-reg.",
+    "url": "https://nta.ac.in/Download/Notice/Notice_20261220153030.pdf",
+    "organization": "National Testing Agency",
+    "id": "https://nta.ac.in/Download/Notice/Notice_20261220153030.pdf"
+  },
+  {
+    "title": "Advance Intimation of Examination City allotted to the applicants of the SHRESHTA (NETS)-2027-Reg.",
+    "url": "https://nta.ac.in/Download/Notice/Notice_20261220115912.pdf",
+    "organization": "National Testing Agency",
+    "id": "https://nta.ac.in/Download/Notice/Notice_20261220115912.pdf"
+  },
+  {
     "title": "Schedule of UGC-NET December 2026 Examination to be held on 21 December 2026-reg.",
     "url": "https://nta.ac.in/Download/Notice/Notice_20261219151550.pdf",
     "organization": "National Testing Agency",
@@ -331,19 +343,5 @@
     "organization": "RRB Mumbai",
     "published": "2026-12-09",
     "id": "https://rrb.indianrailways.gov.in/mumbai#05/2026:Application (Special Notice):2026-12-09"
-  },
-  {
-    "title": "CEN 06/2024 — Selection List",
-    "url": "https://rrb.indianrailways.gov.in/mumbai",
-    "organization": "RRB Mumbai",
-    "published": "2026-12-09",
-    "id": "https://rrb.indianrailways.gov.in/mumbai#06/2024:Selection List:2026-12-09"
-  },
-  {
-    "title": "CEN 05/2026 — Application (Special Notice)",
-    "url": "https://rrb.indianrailways.gov.in/patna",
-    "organization": "RRB Patna",
-    "published": "2026-12-09",
-    "id": "https://rrb.indianrailways.gov.in/patna#05/2026:Application (Special Notice):2026-12-09"
   }
 ]
